@@ -503,6 +503,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
 
 /* ---------- footer ---------- */
 .foot{background:var(--bg); color:var(--fg2); border-top:1px solid var(--rule); font-size:.75rem; line-height:1.4; letter-spacing:-.005em; padding-block:20px 30px}
+.foot-join{
+  display:grid; justify-items:center; gap:14px; text-align:center;
+  padding-block:clamp(36px,6vw,72px); margin-bottom:20px; border-bottom:1px solid var(--rule);
+}
+.foot-join h2{font-size:clamp(1.75rem,4vw,2.75rem); line-height:1.08; letter-spacing:-.024em; color:var(--fg)}
+.foot-join p{font-size:1.0625rem; line-height:1.45; letter-spacing:-.016em; max-width:34ch}
+.foot-join .btn{margin-top:8px}
 .foot-notes{padding-bottom:16px; border-bottom:1px solid var(--rule)}
 .foot-top{display:flex; flex-wrap:wrap; gap:16px 30px; align-items:center; justify-content:space-between; padding-block:20px}
 .foot-brand{display:flex; align-items:center; gap:14px; color:var(--fg)}
@@ -624,15 +631,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
       </div>
       <div class="lineup">
         <a class="pick" href="#buy" data-pick="peach">
-          <span class="can"><img src="cans-peach.webp" alt="Peach Hibiscus can" width="1536" height="1024" loading="lazy"></span>
+          <span class="can"><img src="cans-peach-fresh.jpg" alt="Peach Hibiscus can" width="1536" height="1024" loading="lazy"></span>
           <span class="pick-name">Peach Hibiscus</span>
         </a>
         <a class="pick" href="#buy" data-pick="apple">
-          <span class="can"><img src="cans-apple.webp" alt="Apple Elderflower can" width="1536" height="1024" loading="lazy"></span>
+          <span class="can"><img src="cans-apple-fresh.jpg" alt="Apple Elderflower can" width="1536" height="1024" loading="lazy"></span>
           <span class="pick-name">Apple Elderflower</span>
         </a>
         <a class="pick" href="#buy" data-pick="passion">
-          <span class="can"><img src="cans-passion.webp" alt="Passion-fruit Ylang-Ylang can" width="1536" height="1024" loading="lazy"></span>
+          <span class="can"><img src="cans-passion-fresh.jpg" alt="Passion-fruit Ylang-Ylang can" width="1536" height="1024" loading="lazy"></span>
           <span class="pick-name">Passion-fruit Ylang-Ylang</span>
         </a>
       </div>
@@ -830,6 +837,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
               <option>Campus or event partnership</option>
               <option>Press and media</option>
               <option>About the formula</option>
+              <option>Join the project</option>
             </select>
           </div>
           <div class="field">
@@ -878,9 +886,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
       <div class="store-grid">
         <div class="store-gallery">
           <div class="viewer" id="viewer" data-f="peach">
-            <img data-f="peach" src="cans-peach.webp" alt="Peach Hibiscus can, front and side" width="1536" height="1024">
-            <img data-f="apple" src="cans-apple.webp" alt="Apple Elderflower can, front and side" width="1536" height="1024">
-            <img data-f="passion" src="cans-passion.webp" alt="Passion-fruit Ylang-Ylang can, front and side" width="1536" height="1024">
+            <img data-f="peach" src="cans-peach-fresh.jpg" alt="Peach Hibiscus can, front and side" width="1536" height="1024">
+            <img data-f="apple" src="cans-apple-fresh.jpg" alt="Apple Elderflower can, front and side" width="1536" height="1024">
+            <img data-f="passion" src="cans-passion-fresh.jpg" alt="Passion-fruit Ylang-Ylang can, front and side" width="1536" height="1024">
           </div>
         </div>
 
@@ -985,6 +993,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
 
 <footer class="foot">
   <div class="wrap">
+    <div class="foot-join">
+      <h2>Want to be part of it?</h2>
+      <p>Tell us who you are and how you'd like to take part.</p>
+      <a class="btn" href="#contact" id="joinBtn">Join the project</a>
+    </div>
     <p class="foot-notes">High caffeine content. Not for children or pregnant women.</p>
     <div class="foot-top">
       <div class="foot-brand">
@@ -1208,6 +1221,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
     }).then(function(r){
       if(!r.ok) throw new Error("rejected");
       form.reset();
+      hint();
       if(fields)  fields.hidden  = true;
       if(actions) actions.hidden = true;
       sentBox.hidden = false;
@@ -1220,6 +1234,36 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
       showFallback(subject, body);
     });
   });
+
+  // "Join the project" uses the same form: it preselects the subject and brings
+  // the form back if a message was already sent in this visit.
+  var topicSel = document.getElementById("cTopic"), msgBox = document.getElementById("cMsg");
+  var JOIN = "Join the project", MSG_HINT = msgBox.getAttribute("placeholder");
+  function hint(){
+    msgBox.setAttribute("placeholder", topicSel.value === JOIN ? "Tell us who you are and how you'd like to take part." : MSG_HINT);
+  }
+  topicSel.addEventListener("change", hint);
+  var joinBtn = document.getElementById("joinBtn");
+  if(joinBtn){
+    joinBtn.addEventListener("click", function(){
+      if(fields)  fields.hidden  = false;
+      if(actions) actions.hidden = false;
+      sentBox.hidden = true;
+      sendBtn.disabled = false;
+      sendBtn.textContent = "Send message";
+      topicSel.value = JOIN;
+      hint();
+      // The link's own #contact jump does the navigation (and leaves the product
+      // page if needed); this makes sure the form ends up in view either way.
+      setTimeout(function(){
+        var sec = document.getElementById("contact");
+        if(sec && Math.abs(sec.getBoundingClientRect().top) > 120) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 80);
+      setTimeout(function(){
+        try{ document.getElementById("cName").focus({ preventScroll: true }); }catch(e){}
+      }, 600);
+    });
+  }
 
   document.getElementById("copyMsg").addEventListener("click", function(){
     copyText(composed.value, copyStatus, "Copied. Paste it into an email to " + TO + ".");
