@@ -207,7 +207,8 @@ ol,ul{margin:0; padding:0; list-style:none}
 .tile{background:var(--tile); border-radius:var(--r); overflow:hidden; position:relative; min-width:0}
 .statement{
   font-size:clamp(1.75rem,4.6vw,3.5rem); line-height:1.08; letter-spacing:-.026em;
-  max-width:19em; margin-bottom:var(--head);
+  max-width:19em; margin-inline:auto; margin-bottom:var(--head);
+  text-align:center; text-wrap:balance;
 }
 .statement span{color:var(--fg2)}
 .media img{width:100%; height:auto; object-fit:cover}
@@ -221,10 +222,9 @@ ol,ul{margin:0; padding:0; list-style:none}
 }
 .cap-sub{font-size:clamp(.9375rem,1.5vw,1.1875rem); color:rgba(245,245,247,.86); max-width:40ch}
 .stat{
-  display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:0 14px;
+  display:grid; grid-template-columns:auto auto; justify-content:center; align-items:center; gap:0 14px;
   padding:18px clamp(12px,2vw,24px); min-width:0;
 }
-.stat:first-child{padding-left:0}
 .stat + .stat{border-left:1px solid var(--rule)}
 .stat b{
   grid-row:1 / 3; font-family:var(--display); font-weight:600; font-size:clamp(1.75rem,3.2vw,2.5rem);
@@ -542,7 +542,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
   .nav{display:none}
   .head-in{min-height:52px}
   .brand{--wd:96px; gap:9px}
-  .stat{grid-template-columns:1fr; gap:2px; padding:14px 10px; align-content:start}
+  .stat{grid-template-columns:1fr; gap:2px; padding:14px 10px; align-content:start; justify-items:center; text-align:center}
   .stat b{grid-row:auto; font-size:1.5rem}
   .stat strong{font-size:.8125rem}
   .stat span{display:none}
@@ -600,9 +600,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
     <div class="wrap">
       <h2 class="statement">Built for the hours that actually matter. <span>Revision, deep work, the second half of a long day.</span></h2>
       <div class="bento">
-        <div class="stat"><b>140 mg</b><strong>Natural caffeine</strong><span>From guarana.</span></div>
         <div class="stat"><b>8</b><strong>Actives</strong><span>Energy, focus, mind.</span></div>
         <div class="stat"><b>250 ml</b><strong>Low sugar</strong><span>One slim can.</span></div>
+        <div class="stat"><b>1,99 €</b><strong>Per can</strong><span>Coming soon.</span></div>
       </div>
     </div>
   </section>
