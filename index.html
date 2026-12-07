@@ -187,13 +187,13 @@ ol,ul{margin:0; padding:0; list-style:none}
 .h3{font-size:clamp(1.75rem,4vw,3rem); line-height:1.08; letter-spacing:-.024em}
 .pick{display:grid; gap:12px; text-decoration:none; color:var(--fg2); min-width:0; transition:color .25s ease}
 .pick:hover{color:var(--fg)}
-.can{position:relative; overflow:hidden; aspect-ratio:715/1610; transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.can{position:relative; overflow:hidden; aspect-ratio:380/960; transition:transform .5s cubic-bezier(.2,.7,.3,1)}
 .pick:hover .can{transform:translateY(-8px)}
-.can img{position:absolute; left:0; top:0; width:200%; max-width:none; height:auto; transform:translateY(-2%)}
+.can img{position:absolute; left:-50%; top:-4.167%; width:404.21%; max-width:none; height:auto}
 .can::after{
   content:""; position:absolute; inset:0; pointer-events:none;
   background:
-    linear-gradient(to top,#000 0,rgba(0,0,0,0) 15%),
+    linear-gradient(to top,#000 0,rgba(0,0,0,0) 10%),
     linear-gradient(90deg,#000 0,rgba(0,0,0,0) 6%,rgba(0,0,0,0) 94%,#000 100%),
     linear-gradient(#000 0,rgba(0,0,0,0) 4%);
 }
@@ -291,7 +291,7 @@ ol,ul{margin:0; padding:0; list-style:none}
 .incan .facts{margin-top:0}
 .incan-note{font-size:.75rem; line-height:1.4; color:var(--fg2)}
 .viewer{position:relative; aspect-ratio:4/5; background:#000; border-radius:var(--r); overflow:hidden}
-.viewer img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .5s ease}
+.viewer img{position:absolute; left:-22.91%; top:-2.03%; width:194.43%; max-width:none; height:auto; opacity:0; transition:opacity .5s ease}
 .viewer[data-f="peach"] img[data-f="peach"],
 .viewer[data-f="apple"] img[data-f="apple"],
 .viewer[data-f="passion"] img[data-f="passion"]{opacity:1}
@@ -519,9 +519,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
   .store-grid{grid-template-columns:1fr}
   .store-gallery{position:static}
   .incan-list{grid-template-columns:1fr}
-  .viewer{width:100%; aspect-ratio:auto; height:clamp(200px,58vw,300px); border-radius:0}
-  .viewer img{
-    object-fit:contain;
+  .viewer{
+    width:clamp(170px,56vw,240px); margin-inline:auto; border-radius:0;
     -webkit-mask-image:linear-gradient(#000 80%,rgba(0,0,0,0) 98%),linear-gradient(90deg,rgba(0,0,0,0),#000 5%,#000 95%,rgba(0,0,0,0));
     mask-image:linear-gradient(#000 80%,rgba(0,0,0,0) 98%),linear-gradient(90deg,rgba(0,0,0,0),#000 5%,#000 95%,rgba(0,0,0,0));
     -webkit-mask-composite:source-in; mask-composite:intersect;
@@ -617,15 +616,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
       </div>
       <div class="lineup">
         <a class="pick" href="#buy" data-pick="peach">
-          <span class="can"><img src="pair-peach.webp" alt="Peach Hibiscus can" width="1431" height="1789" loading="lazy"></span>
+          <span class="can"><img src="cans-peach.webp" alt="Peach Hibiscus can" width="1536" height="1024" loading="lazy"></span>
           <span class="pick-name">Peach Hibiscus</span>
         </a>
         <a class="pick" href="#buy" data-pick="apple">
-          <span class="can"><img src="pair-apple.webp" alt="Apple Elderflower can" width="1431" height="1789" loading="lazy"></span>
+          <span class="can"><img src="cans-apple.webp" alt="Apple Elderflower can" width="1536" height="1024" loading="lazy"></span>
           <span class="pick-name">Apple Elderflower</span>
         </a>
         <a class="pick" href="#buy" data-pick="passion">
-          <span class="can"><img src="pair-passion.webp" alt="Passion-fruit Ylang-Ylang can" width="1431" height="1789" loading="lazy"></span>
+          <span class="can"><img src="cans-passion.webp" alt="Passion-fruit Ylang-Ylang can" width="1536" height="1024" loading="lazy"></span>
           <span class="pick-name">Passion-fruit Ylang-Ylang</span>
         </a>
       </div>
@@ -871,9 +870,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
       <div class="store-grid">
         <div class="store-gallery">
           <div class="viewer" id="viewer" data-f="peach">
-            <img data-f="peach" src="pair-peach.webp" alt="Peach Hibiscus can, front and back" width="1431" height="1789">
-            <img data-f="apple" src="pair-apple.webp" alt="Apple Elderflower can, front and back" width="1431" height="1789">
-            <img data-f="passion" src="pair-passion.webp" alt="Passion-fruit Ylang-Ylang can, front and back" width="1431" height="1789">
+            <img data-f="peach" src="cans-peach.webp" alt="Peach Hibiscus can, front and side" width="1536" height="1024">
+            <img data-f="apple" src="cans-apple.webp" alt="Apple Elderflower can, front and side" width="1536" height="1024">
+            <img data-f="passion" src="cans-passion.webp" alt="Passion-fruit Ylang-Ylang can, front and side" width="1536" height="1024">
           </div>
         </div>
 
