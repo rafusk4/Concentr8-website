@@ -295,23 +295,24 @@ ol,ul{margin:0; padding:0; list-style:none}
 .viewer[data-f="peach"] img[data-f="peach"],
 .viewer[data-f="apple"] img[data-f="apple"],
 .viewer[data-f="passion"] img[data-f="passion"]{opacity:1}
-.opts{border:0; margin:0; padding:0; display:grid; gap:14px; min-width:0}
+.opts{border:0; margin:0; padding:0; display:grid; gap:12px; min-width:0}
+.opt-row{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
 .opts-title{font-family:var(--display); font-weight:600; font-size:1.3125rem; letter-spacing:-.012em; margin-bottom:4px}
-.opt{display:block; position:relative; cursor:pointer}
+.opt{display:block; position:relative; cursor:pointer; min-width:0}
 .opt input{position:absolute; opacity:0; width:1px; height:1px; margin:0}
 .opt-body{
-  display:grid; grid-template-columns:auto 1fr; gap:2px 16px; align-items:center;
-  padding:18px 20px; border:1px solid #424245; border-radius:14px;
+  display:grid; justify-items:center; align-content:start; gap:8px; height:100%;
+  padding:14px 6px 12px; text-align:center; border:1px solid #424245; border-radius:14px;
   transition:border-color .2s ease, box-shadow .2s ease;
 }
 .opt:hover .opt-body{border-color:#86868b}
 .opt input:checked + .opt-body{border-color:var(--link); box-shadow:inset 0 0 0 1px var(--link)}
 .opt input:focus-visible + .opt-body{outline:2px solid var(--link); outline-offset:3px}
-.sw{width:28px; height:28px; border-radius:50%; grid-row:1 / 3; box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.sw{width:22px; height:22px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
 .sw-peach{background:var(--peach)}
 .sw-apple{background:var(--apple)}
 .sw-passion{background:var(--passion)}
-.opt-name{font-weight:600; font-size:1.0625rem; line-height:1.3}
+.opt-name{font-weight:600; font-size:.875rem; line-height:1.25}
 .opt-note{font-size:.875rem; line-height:1.43; color:var(--fg2)}
 .facts{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
 .facts span{
@@ -879,30 +880,30 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
         <div class="store-config">
           <fieldset class="opts">
             <legend class="opts-title">Flavour. <span>Which one is yours?</span></legend>
-            <label class="opt">
-              <input type="radio" name="flavour" id="fPeach" value="peach" checked>
-              <span class="opt-body">
-                <span class="sw sw-peach" aria-hidden="true"></span>
-                <span class="opt-name">Peach Hibiscus</span>
-                <span class="opt-note">Peach Hibiscus, a sweet combo with low sugar.</span>
-              </span>
-            </label>
-            <label class="opt">
-              <input type="radio" name="flavour" id="fApple" value="apple">
-              <span class="opt-body">
-                <span class="sw sw-apple" aria-hidden="true"></span>
-                <span class="opt-name">Apple Elderflower</span>
-                <span class="opt-note">Apple Elderflower, for a fresh sip of nature.</span>
-              </span>
-            </label>
-            <label class="opt">
-              <input type="radio" name="flavour" id="fPassion" value="passion">
-              <span class="opt-body">
-                <span class="sw sw-passion" aria-hidden="true"></span>
-                <span class="opt-name">Passion-fruit Ylang-Ylang</span>
-                <span class="opt-note">Passion-Fruit Ylang-Ylang, the tropical note of the day.</span>
-              </span>
-            </label>
+            <div class="opt-row">
+              <label class="opt">
+                <input type="radio" name="flavour" id="fPeach" value="peach" checked>
+                <span class="opt-body">
+                  <span class="sw sw-peach" aria-hidden="true"></span>
+                  <span class="opt-name">Peach<br>Hibiscus</span>
+                </span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="flavour" id="fApple" value="apple">
+                <span class="opt-body">
+                  <span class="sw sw-apple" aria-hidden="true"></span>
+                  <span class="opt-name">Apple<br>Elderflower</span>
+                </span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="flavour" id="fPassion" value="passion">
+                <span class="opt-body">
+                  <span class="sw sw-passion" aria-hidden="true"></span>
+                  <span class="opt-name">Passion-fruit<br>Ylang-Ylang</span>
+                </span>
+              </label>
+            </div>
+            <p class="opt-note" id="flavourNote">Peach Hibiscus, a sweet combo with low sugar.</p>
           </fieldset>
 
           <div class="step">
@@ -1007,7 +1008,16 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
   var sumFlavour = document.getElementById("sumFlavour");
   var names = { peach: "Peach Hibiscus", apple: "Apple Elderflower", passion: "Passion-fruit Ylang-Ylang" };
 
-  function show(f){ viewer.setAttribute("data-f", f); sumFlavour.textContent = names[f] || ""; }
+  var notes = {
+    peach: "Peach Hibiscus, a sweet combo with low sugar.",
+    apple: "Apple Elderflower, for a fresh sip of nature.",
+    passion: "Passion-Fruit Ylang-Ylang, the tropical note of the day."
+  };
+  var flavourNote = document.getElementById("flavourNote");
+  function show(f){
+    viewer.setAttribute("data-f", f); sumFlavour.textContent = names[f] || "";
+    flavourNote.textContent = notes[f] || "";
+  }
   for(var i = 0; i < radios.length; i++){
     radios[i].addEventListener("change", function(){ if(this.checked) show(this.value); });
   }
