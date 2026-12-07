@@ -1,11 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Concentr8 — Energy drink for the desk</title>
 <meta name="description" content="Concentr8 is a low-sugar sparkling energy drink built for deep work: eight actives, dosed openly, in a 250 ml can.">
-<meta name="theme-color" content="#0B0B0C">
+<meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://concentr8.eu/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -22,74 +22,87 @@
 <meta name="twitter:title" content="Concentr8 — Energy drink for the desk">
 <meta name="twitter:description" content="Concentr8 is a low-sugar sparkling energy drink built for deep work: eight actives, dosed openly, in a 250 ml can.">
 <meta name="twitter:image" content="https://concentr8.eu/og.jpg">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..900&family=Jost:ital,wght@0,300..600;1,300..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
 
 <style>
+/* Layout concept: a product page. Black stages where the can stands alone,
+   dark throughout, white for actions,
+   and colour only from each can's own aura. */
 :root{
+  /* spacing scale: one gap between sections, one under a section head, one between blocks */
+  --sec:clamp(64px,8vw,112px);
+  --block:clamp(40px,5.5vw,72px);
+  --head:clamp(28px,3.6vw,44px);
+  --black:#000;
+  --ink:#1d1d1f;
+  --mist:#f5f5f7;
+  --white:#fff;
+  --accent:#f5f5f7;
+  --accent-hi:#fff;
+  --silver:linear-gradient(180deg,#fff 8%,#a1a1a6 100%);
+  --peach:linear-gradient(135deg,#ff6b5e,#ff9a6b 55%,#ffc86b);
+  --apple:linear-gradient(135deg,#a4e23a,#dcf56c);
+  --passion:linear-gradient(135deg,#b24dff,#ff5ec4 55%,#ffb36b);
+
+  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+
+  --w:1120px;
+  --r:28px;
+
+  /* surface tokens: dark stage by default, overridden per section below */
+  --bg:#000;
+  --fg:#f5f5f7;
+  --fg2:#86868b;
+  --rule:rgba(255,255,255,.16);
+  --tile:#161617;
+  --link:#f5f5f7;
+
+  color-scheme:dark;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
 }
-html{-webkit-text-size-adjust:100%}
-body{margin:0}
-img{max-width:100%}
-[hidden]{display:none!important}
-</style>
-<style>
-/* Layout concept: the packaging's own world — near-black studio ground, brushed
-   silver product plates, geometric type, colour only from each can's aura. */
-:root{
-  --ground:#0B0B0C;
-  --surface:#141417;
-  --fg:#F4F4F2;
-  --fg-2:#8E8E8C;
-  --rule:rgba(244,244,242,.14);
-  --rule-2:rgba(244,244,242,.26);
-  --hi:#FFFFFF;
-
-  --display:"Outfit","Helvetica Neue",Arial,sans-serif;
-  --label:"Jost","Futura","Century Gothic",Arial,sans-serif;
-
-  color-scheme:dark;
-}
-
 *{box-sizing:border-box}
+[hidden]:not([hidden=until-found i]){display:none!important}
+html{
+  background:#000; -webkit-text-size-adjust:100%; scroll-behavior:smooth;
+  scroll-padding-top:calc(64px + env(safe-area-inset-top,0px));
+}
 body{
-  background:var(--ground); color:var(--fg);
-  font-family:var(--label); font-size:16px; line-height:1.6; font-weight:400;
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:var(--body); font-size:17px; line-height:1.47; letter-spacing:-.016em; font-weight:400;
   -webkit-font-smoothing:antialiased;
 }
 body::before{
   content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px);
-  z-index:60; background:var(--ground);
+  z-index:60; background:#000;
 }
 img{display:block; max-width:100%}
 a{color:inherit}
-h1,h2,h3{text-wrap:balance; margin:0; font-family:var(--display)}
+h1,h2,h3{text-wrap:balance; margin:0; font-family:var(--display); font-weight:600}
 p{margin:0}
 ol,ul{margin:0; padding:0; list-style:none}
+:is(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--link); outline-offset:3px}
 
 .wrap{
-  width:100%; max-width:1220px; margin-inline:auto;
-  padding-left:max(16px,env(safe-area-inset-left,0px));
-  padding-right:max(16px,env(safe-area-inset-right,0px));
+  width:100%; max-width:calc(var(--w) + 44px); margin-inline:auto;
+  padding-left:max(22px,env(safe-area-inset-left,0px));
+  padding-right:max(22px,env(safe-area-inset-right,0px));
 }
-.band{padding-block:clamp(56px,8vw,112px)}
+.band{background:var(--bg); color:var(--fg); padding-block:var(--sec)}
+.band + .band{padding-top:0}
+.sec-head{display:grid; gap:12px; margin-bottom:var(--head); max-width:820px}
 .eyebrow{
-  font-family:var(--label); font-weight:400; font-size:.72rem;
-  letter-spacing:.3em; text-transform:uppercase; color:var(--fg-2);
+  font-family:var(--display); font-weight:600; font-size:clamp(1.0625rem,1.9vw,1.5rem);
+  line-height:1.2; letter-spacing:-.012em; color:var(--fg2);
 }
-.h2{
-  font-weight:800; line-height:1; font-size:clamp(2.2rem,6vw,4rem);
-  letter-spacing:-.035em;
-}
+.h2{font-size:clamp(2.5rem,6.2vw,4rem); line-height:1.06; letter-spacing:-.026em}
 .lede{
-  font-size:clamp(1rem,1.5vw,1.14rem); color:var(--fg-2);
-  max-width:58ch; line-height:1.65; font-weight:300;
+  font-family:var(--display); font-weight:500; font-size:clamp(1.1875rem,2vw,1.5rem);
+  line-height:1.28; letter-spacing:-.014em; color:var(--fg2); max-width:34em;
 }
-.sec-head{display:grid; gap:16px; margin-bottom:clamp(30px,4.5vw,54px)}
 
 /* ---------- logo marks ---------- */
 .mk,.wd{
@@ -103,262 +116,348 @@ ol,ul{margin:0; padding:0; list-style:none}
   -webkit-mask-image:url(logo-lockup-white.png); mask-image:url(logo-lockup-white.png);
 }
 .wd{
-  aspect-ratio:1720/284;
-  -webkit-mask-image:url(logo-word-white.png); mask-image:url(logo-word-white.png);
+  aspect-ratio:908/171;
+  -webkit-mask-image:url(wordmark-white.png); mask-image:url(wordmark-white.png);
 }
+
+/* ---------- buttons ---------- */
+.btn{
+  font-family:var(--body); font-size:1.0625rem; font-weight:500; line-height:1.18; letter-spacing:-.02em;
+  cursor:pointer; background:transparent; color:var(--accent); border:1px solid var(--accent);
+  padding:11px 21px; border-radius:980px; text-decoration:none; display:inline-block; text-align:center;
+  transition:background .2s ease, border-color .2s ease, color .2s ease;
+}
+/* empty by default, white when the pointer is on it (or while pressed on touch) */
+.btn:active:not([disabled]){background:var(--accent-hi); border-color:var(--accent-hi); color:#1d1d1f}
+@media (hover:hover){
+  .btn:hover:not([disabled]){background:var(--accent-hi); border-color:var(--accent-hi); color:#1d1d1f}
+}
+.btn[disabled]{opacity:.5; cursor:default}
 
 /* ---------- header ---------- */
 .site-head{
   position:sticky; top:env(safe-area-inset-top,0px); z-index:50;
-  background:rgba(11,11,12,.88); backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--rule);
+  background:rgba(22,22,23,.8);
+  -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(255,255,255,.1);
 }
-.head-in{display:flex; align-items:center; gap:18px; min-height:64px; color:var(--fg)}
-.brand{display:flex; align-items:center; gap:13px; text-decoration:none; margin-right:auto}
-.brand .mk{width:30px}
-.brand .wd{width:98px}
-.nav{display:flex; align-items:center; gap:2px}
+/* mark + wordmark lockup left, links and Buy right */
+.head-in{display:flex; align-items:center; gap:clamp(14px,2.2vw,28px); min-height:60px; color:#f5f5f7}
+.brand{margin-right:auto; display:flex; align-items:center; gap:12px; padding:6px 0; text-decoration:none}
+.brand{--wd:clamp(118px,12vw,140px)}
+.brand .wd{width:var(--wd)}
+/* the mark is exactly as tall as the wordmark's tallest letter, the 8 */
+.brand .mk{width:calc(var(--wd) * .358)}
+.nav{display:flex; align-items:center; gap:clamp(6px,2.2vw,28px)}
 .nav a{
-  font-family:var(--label); font-weight:400; font-size:.74rem;
-  letter-spacing:.22em; text-transform:uppercase; text-decoration:none;
-  padding:10px 13px; color:var(--fg-2); transition:color .2s ease;
+  font-size:.75rem; line-height:1; letter-spacing:-.01em; text-decoration:none;
+  padding:9px 2px; color:rgba(245,245,247,.8); transition:color .2s ease;
 }
-.nav a:hover{color:var(--hi)}
-.nav a.cta{
-  background:var(--fg); color:var(--ground); font-weight:500; border-radius:999px;
-  padding:10px 20px; margin-left:6px;
+.nav a:hover{color:#fff}
+.head-cta{font-size:.75rem; line-height:1; letter-spacing:-.01em; text-decoration:none; background:transparent; color:var(--accent); border:1px solid var(--accent); font-weight:500; border-radius:980px; padding:6px 13px; transition:background .2s ease, color .2s ease}
+.head-cta:active{background:var(--accent-hi); border-color:var(--accent-hi); color:#1d1d1f}
+@media (hover:hover){
+  .head-cta:hover{background:var(--accent-hi); border-color:var(--accent-hi); color:#1d1d1f}
 }
-.nav a.cta:hover{background:var(--hi); color:var(--ground)}
-:is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--hi); outline-offset:3px}
 
 /* ---------- hero ---------- */
-.hero-plate{position:relative; overflow:hidden; isolation:isolate}
-.hero-plate img{width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; object-position:center 46%}
-.hero-plate::after{
-  content:""; position:absolute; inset:0;
-  background:linear-gradient(180deg,rgba(11,11,12,.46) 0%,rgba(11,11,12,.04) 38%,rgba(11,11,12,.88) 100%);
+.hero{position:relative; overflow:hidden; isolation:isolate; text-align:center; background:#000; color:#f5f5f7}
+.hero-img{width:100%; height:clamp(560px,56.25vw,860px); object-fit:cover; object-position:center 12%}
+.hero::after{
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.52) 0%,rgba(0,0,0,.24) 28%,rgba(0,0,0,0) 46%,rgba(0,0,0,0) 60%,rgba(0,0,0,.72) 88%,#000 100%);
 }
-.hero-copy{position:absolute; inset:auto 0 0 0; z-index:2; padding-bottom:clamp(20px,3.6vw,46px)}
-.hero-copy .wrap{display:grid; gap:14px; justify-items:start}
-.hero-copy .eyebrow{color:rgba(244,244,242,.76)}
-.hero-copy h1{
-  font-weight:800; font-size:clamp(2.4rem,8vw,6rem); line-height:.95;
-  letter-spacing:-.045em; color:var(--fg);
+.hero-top{position:absolute; inset:0 0 auto 0; z-index:2; padding-top:clamp(40px,6vw,72px)}
+.hero-top .wrap{display:grid; justify-items:center; gap:10px}
+.hero h1{font-size:clamp(3rem,10vw,6rem); line-height:1.03; letter-spacing:-.03em; text-shadow:0 2px 32px rgba(0,0,0,.35)}
+.hero-sub{
+  font-family:var(--display); font-size:clamp(1.3125rem,2.6vw,1.75rem); line-height:1.16;
+  letter-spacing:-.012em; text-shadow:0 1px 20px rgba(0,0,0,.4);
 }
-.hero-mark{width:clamp(84px,10.5vw,138px); color:var(--fg)}
-/* the mark's artwork is flush left; these two get a nudge so the M and the E
-   land on the same vertical as it. Script below replaces it with a measured value. */
-.hero-copy h1,.hero-copy .tagline,.foot .foot-line{margin-left:-.035em}
+.hero-bottom{position:absolute; inset:auto 0 0 0; z-index:2; padding-bottom:clamp(28px,4.4vw,56px)}
+.cta-row{display:flex; flex-wrap:wrap; gap:14px; justify-content:center}
 
-.hero-note{padding-block:clamp(28px,4.2vw,54px)}
-.hero-note .wrap{display:grid; gap:20px}
-.tagline{
-  font-family:var(--display); font-weight:700;
-  font-size:clamp(1.02rem,1.9vw,1.55rem); line-height:1.2; letter-spacing:-.03em;
-  color:var(--fg); text-wrap:nowrap;
+/* ---------- product ---------- */
+#products{padding-bottom:var(--block)}
+.center{text-align:center; margin-inline:auto; justify-items:center}
+.lineup{
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(6px,2.4vw,30px);
+  width:min(100%,760px); margin:0 auto var(--head); text-align:center;
 }
-@media (max-width:420px){.tagline{text-wrap:balance}}
-.hero-note .note{
-  color:var(--fg-2); font-weight:300; max-width:54ch;
-  font-size:clamp(1rem,1.4vw,1.1rem);
+.h3{font-size:clamp(1.75rem,4vw,3rem); line-height:1.08; letter-spacing:-.024em}
+.pick{display:grid; gap:12px; text-decoration:none; color:var(--fg2); min-width:0; transition:color .25s ease}
+.pick:hover{color:var(--fg)}
+.can{position:relative; overflow:hidden; aspect-ratio:715/1610; transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.pick:hover .can{transform:translateY(-8px)}
+.can img{position:absolute; left:0; top:0; width:200%; max-width:none; height:auto; transform:translateY(-2%)}
+.can::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    linear-gradient(to top,#000 0,rgba(0,0,0,0) 15%),
+    linear-gradient(90deg,#000 0,rgba(0,0,0,0) 6%,rgba(0,0,0,0) 94%,#000 100%),
+    linear-gradient(#000 0,rgba(0,0,0,0) 4%);
+}
+.pick-name{font-size:.875rem; line-height:1.3; letter-spacing:-.01em; text-wrap:balance; padding-bottom:6px}
+
+/* ---------- highlights ---------- */
+.bento{
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+}
+.tile{background:var(--tile); border-radius:var(--r); overflow:hidden; position:relative; min-width:0}
+.statement{
+  font-size:clamp(1.75rem,4.6vw,3.5rem); line-height:1.08; letter-spacing:-.026em;
+  max-width:19em; margin-bottom:var(--head);
+}
+.statement span{color:var(--fg2)}
+.media img{width:100%; height:auto; object-fit:cover}
+.cap{
+  position:absolute; inset:auto 0 0 0; padding:clamp(20px,3.6vw,48px); color:#f5f5f7;
+  background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.66)); display:grid; gap:8px;
+}
+.cap-title{
+  font-family:var(--display); font-weight:600; font-size:clamp(1.5rem,3.8vw,2.75rem);
+  line-height:1.08; letter-spacing:-.024em; max-width:17ch; text-wrap:balance;
+}
+.cap-sub{font-size:clamp(.9375rem,1.5vw,1.1875rem); color:rgba(245,245,247,.86); max-width:40ch}
+.stat{
+  display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:0 14px;
+  padding:18px clamp(12px,2vw,24px); min-width:0;
+}
+.stat:first-child{padding-left:0}
+.stat + .stat{border-left:1px solid var(--rule)}
+.stat b{
+  grid-row:1 / 3; font-family:var(--display); font-weight:600; font-size:clamp(1.75rem,3.2vw,2.5rem);
+  line-height:1.1; letter-spacing:-.03em; font-variant-numeric:tabular-nums; white-space:nowrap;
+  background:var(--silver); -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.stat strong{font-family:var(--display); font-weight:600; font-size:1.0625rem; line-height:1.25; align-self:end}
+.stat span{font-size:.8125rem; line-height:1.3; color:var(--fg2); align-self:start}
+
+/* ---------- product page ---------- */
+.store-band{padding-top:clamp(28px,4vw,48px)}
+.back{
+  display:inline-flex; align-items:center; gap:6px; font-size:.875rem; color:var(--link);
+  text-decoration:none; margin-bottom:var(--head);
+}
+.back:hover{text-decoration:underline}
+.back svg{width:8px; height:14px; display:block}
+.store-head{display:grid; gap:10px; margin-bottom:var(--head)}
+.badge{font-size:.875rem; font-weight:600; color:#ff9a6b}
+.store-grid{
+  display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+  gap:clamp(24px,5vw,72px); align-items:start;
+}
+.store-gallery{position:sticky; top:calc(84px + env(safe-area-inset-top,0px)); min-width:0}
+.store-config{display:grid; gap:clamp(32px,4.4vw,48px); min-width:0}
+.opts-title span{color:var(--fg2)}
+.step{display:grid; gap:14px; justify-items:start}
+.stepper{display:inline-flex; align-items:center; gap:4px; border:1px solid #424245; border-radius:980px; padding:4px}
+.stepper button{
+  width:40px; height:40px; border-radius:50%; border:0; padding:0; background:transparent; color:var(--fg);
+  display:grid; place-items:center; cursor:pointer; transition:background .2s ease;
+}
+.stepper button:hover{background:#1d1d1f}
+.stepper button svg{width:14px; height:14px; display:block}
+.stepper output{min-width:48px; text-align:center; font-weight:600; font-variant-numeric:tabular-nums}
+.summary{padding:clamp(22px,3vw,32px); display:grid; gap:18px}
+.summary h2{font-size:1.3125rem; letter-spacing:-.012em}
+.sum-rows,.incan-list{margin:0; display:grid}
+.sum-rows div,.incan-list div{
+  display:flex; justify-content:space-between; align-items:baseline; gap:16px;
+  padding:11px 0; border-bottom:1px solid var(--rule);
+}
+.sum-rows dt{color:var(--fg2)}
+.sum-rows dd{margin:0; text-align:right}
+.price{font-size:1.0625rem; font-variant-numeric:tabular-nums}
+.sum-rows dd{font-variant-numeric:tabular-nums}
+.sum-total dt{color:var(--fg)}
+.sum-total dt,.sum-total dd{font-weight:600}
+.buy-btn{width:100%; padding:15px 21px}
+.vh{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+.notify{background:none; border-radius:0; padding:0; gap:12px}
+.notify-lead{font-size:.9375rem; line-height:1.4}
+.notify-row{display:flex; flex-wrap:wrap; gap:10px}
+.notify-row input{flex:1 1 180px; padding:11px 16px}
+.notify-row .btn{flex:none}
+.summary .ready{margin-top:0}
+.summary .status a{color:var(--link)}
+.incan{
+  margin-top:var(--block); padding-top:var(--block);
+  border-top:1px solid var(--rule); display:grid; gap:22px;
+}
+.incan-list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 40px}
+.incan-list dd{margin:0; color:var(--fg2); font-variant-numeric:tabular-nums; white-space:nowrap}
+.incan .facts{margin-top:0}
+.incan-note{font-size:.75rem; line-height:1.4; color:var(--fg2)}
+.viewer{position:relative; aspect-ratio:4/5; background:#000; border-radius:var(--r); overflow:hidden}
+.viewer img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .5s ease}
+.viewer[data-f="peach"] img[data-f="peach"],
+.viewer[data-f="apple"] img[data-f="apple"],
+.viewer[data-f="passion"] img[data-f="passion"]{opacity:1}
+.opts{border:0; margin:0; padding:0; display:grid; gap:14px; min-width:0}
+.opts-title{font-family:var(--display); font-weight:600; font-size:1.3125rem; letter-spacing:-.012em; margin-bottom:4px}
+.opt{display:block; position:relative; cursor:pointer}
+.opt input{position:absolute; opacity:0; width:1px; height:1px; margin:0}
+.opt-body{
+  display:grid; grid-template-columns:auto 1fr; gap:2px 16px; align-items:center;
+  padding:18px 20px; border:1px solid #424245; border-radius:14px;
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+.opt:hover .opt-body{border-color:#86868b}
+.opt input:checked + .opt-body{border-color:var(--link); box-shadow:inset 0 0 0 1px var(--link)}
+.opt input:focus-visible + .opt-body{outline:2px solid var(--link); outline-offset:3px}
+.sw{width:28px; height:28px; border-radius:50%; grid-row:1 / 3; box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.sw-peach{background:var(--peach)}
+.sw-apple{background:var(--apple)}
+.sw-passion{background:var(--passion)}
+.opt-name{font-weight:600; font-size:1.0625rem; line-height:1.3}
+.opt-note{font-size:.875rem; line-height:1.43; color:var(--fg2)}
+.facts{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
+.facts span{
+  font-size:.75rem; font-weight:600; letter-spacing:-.005em; line-height:1;
+  padding:8px 13px; border-radius:980px; background:#1d1d1f; color:#f5f5f7;
 }
 
-.specs{display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--rule-2)}
-.specs div{padding:20px 4px 22px; text-align:center}
-.specs dt{
-  font-family:var(--display); font-weight:700; font-size:clamp(1.4rem,3.4vw,2rem);
-  line-height:1; letter-spacing:-.03em; font-variant-numeric:tabular-nums;
-}
-.specs dd{
-  margin:9px 0 0; font-family:var(--label); font-weight:400; font-size:.66rem;
-  letter-spacing:.22em; text-transform:uppercase; color:var(--fg-2);
-}
-
-/* ---------- ticker ---------- */
-.ticker{background:var(--fg); color:var(--ground); overflow:hidden}
-.ticker-track{display:flex; width:max-content; animation:slide 38s linear infinite}
-.ticker ul{display:flex; align-items:center; flex:none}
-.ticker li{
-  font-family:var(--label); font-weight:500; font-size:.76rem;
-  letter-spacing:.28em; text-transform:uppercase; padding:14px 22px; white-space:nowrap;
-}
-@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* ---------- products ---------- */
-.products{display:grid; gap:clamp(20px,3vw,40px); grid-template-columns:repeat(3,1fr)}
-.prod{display:flex; flex-direction:column; min-width:0; gap:4px}
-.prod .shot{position:relative; overflow:hidden}
-.prod .shot img{
-  width:100%; height:auto; aspect-ratio:4/5; object-fit:cover;
-  transition:transform .7s cubic-bezier(.2,.7,.3,1);
-}
-.prod:hover .shot img{transform:scale(1.035)}
-.prod-body{display:flex; flex-direction:column; gap:11px; flex:1; padding-top:20px}
-.prod h3{
-  font-weight:700; font-size:clamp(1.1rem,1.9vw,1.32rem); line-height:1.1;
-  letter-spacing:-.02em;
-}
-.prod .note{font-size:.94rem; color:var(--fg-2); font-weight:300; line-height:1.6}
-.prod .facts{
-  display:flex; flex-wrap:wrap; gap:0 14px; margin-top:auto; padding-top:14px;
-  border-top:1px solid var(--rule);
-  font-family:var(--label); font-weight:400; font-size:.63rem;
-  letter-spacing:.2em; text-transform:uppercase; color:var(--fg-2);
-}
-
-/* ---------- plates ---------- */
-.plate{position:relative; overflow:hidden}
-.plate img{width:100%; height:auto; object-fit:cover}
-.plate-cap{
-  position:absolute; inset:auto 0 0 0; padding-bottom:clamp(18px,2.8vw,34px);
-  background:linear-gradient(180deg,rgba(11,11,12,0),rgba(11,11,12,.72));
-}
-.plate-cap p{
-  font-family:var(--display); font-weight:700; font-size:clamp(1.15rem,3vw,2rem);
-  line-height:1.08; letter-spacing:-.03em; color:var(--fg); max-width:19ch;
-}
-.vision{
-  display:grid; gap:2px; max-width:40ch; margin-top:6px;
-  font-family:var(--display); font-weight:300; color:var(--fg-2);
-  font-size:clamp(1.15rem,2.3vw,1.8rem); line-height:1.26; letter-spacing:-.028em;
-}
-.vision .vision-last{color:var(--fg); font-weight:700}
-.duo{display:grid; gap:clamp(12px,1.8vw,22px); grid-template-columns:1fr 1fr}
-.duo .plate img{aspect-ratio:4/5; object-position:center}
-
-/* ---------- recipe ---------- */
-.recipe{background:var(--surface)}
-.ings{border-top:1px solid var(--rule-2)}
-.ing{
-  display:grid; align-items:center; gap:4px 22px;
-  grid-template-columns:50px 32px minmax(130px,1.05fr) 112px minmax(158px,1.35fr) 76px;
-  padding:clamp(14px,1.8vw,20px) 6px;
-  border-bottom:1px solid var(--rule);
-  transition:background .3s ease, padding-left .3s ease;
-}
-.ing:hover{background:rgba(244,244,242,.04); padding-left:16px}
-.ing-no{
-  font-family:var(--display); font-weight:600; font-size:clamp(1rem,1.7vw,1.2rem);
-  line-height:1; color:var(--fg-2); font-variant-numeric:tabular-nums;
-  transition:color .3s ease;
-}
-.ing:hover .ing-no{color:var(--hi)}
-.ing-ico{display:flex; align-items:center; color:var(--fg)}
-.ing-ico svg{width:27px; height:27px; display:block}
-.ing-name{
-  font-family:var(--label); font-weight:400; text-transform:uppercase;
-  font-size:clamp(.74rem,1.2vw,.82rem); letter-spacing:.16em; line-height:1.4;
-  min-width:0; color:var(--fg);
-}
-.ing-dose{
-  font-family:var(--display); font-weight:700; font-size:clamp(1.1rem,1.9vw,1.4rem);
-  line-height:1; letter-spacing:-.03em; font-variant-numeric:tabular-nums; white-space:nowrap;
-}
-.ing-dose i{
-  font-style:normal; font-family:var(--label); font-weight:400; font-size:.5em;
-  letter-spacing:.2em; text-transform:uppercase; color:var(--fg-2); margin-left:5px;
-}
-.ing-line{font-size:.92rem; color:var(--fg-2); font-weight:300; min-width:0}
-.ing-tags{display:flex; gap:6px; justify-content:flex-end}
-.ing-tags b{
-  font-family:var(--label); font-weight:500; font-size:.6rem;
-  width:22px; height:22px; display:grid; place-items:center; border-radius:999px;
-  border:1px solid var(--rule); color:var(--fg-2);
-}
-.ing-tags b.on{border-color:var(--fg); color:var(--fg)}
-.key{
-  display:grid; align-items:end; gap:4px 22px; padding:0 6px; margin-bottom:12px;
-  grid-template-columns:50px 32px minmax(130px,1.05fr) 112px minmax(158px,1.35fr) 76px;
-}
-.key-legend{grid-row:1; grid-column:5 / 7; justify-self:end; gap:16px !important; white-space:nowrap}
-.key-note{grid-row:1; grid-column:4; white-space:nowrap}
+/* ---------- formula ---------- */
 .efm{
-  display:grid; grid-template-columns:repeat(3,1fr); gap:18px clamp(20px,3vw,44px);
-  margin:0 0 clamp(28px,4vw,44px); padding:0 6px;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px clamp(20px,3vw,44px);
+  margin:0 0 var(--head);
 }
 .efm dt{
-  display:flex; align-items:center; gap:10px;
-  font-family:var(--label); font-weight:400; font-size:.74rem;
-  letter-spacing:.2em; text-transform:uppercase; color:var(--fg);
+  font-family:var(--display); font-weight:600; font-size:clamp(1.25rem,2vw,1.5rem);
+  line-height:1.15; letter-spacing:-.018em; color:var(--c);
 }
-.efm dt b{
-  flex:none; width:22px; height:22px; display:grid; place-items:center;
-  border-radius:999px; border:1px solid var(--fg);
-  font-weight:500; font-size:.6rem; letter-spacing:0;
+.efm dd{margin:4px 0 0; color:var(--fg2); font-size:.875rem; line-height:1.4; max-width:30ch; text-wrap:balance}
+.t-e{--c:#ff9a6b}
+.t-f{--c:#b9ec4f}
+.t-m{--c:#c77dff}
+.recipe .eyebrow{font-size:1.0625rem}
+.recipe .lede{font-size:clamp(1rem,1.5vw,1.1875rem)}
+.eight-title{
+  display:flex; flex-wrap:wrap; align-items:baseline; gap:0 .18em;
+  font-size:clamp(1.875rem,4vw,2.75rem); line-height:1; letter-spacing:-.026em;
 }
-.efm dd{margin:9px 0 0; color:var(--fg-2); font-size:.94rem; font-weight:300; line-height:1.5; max-width:34ch}
-@media (max-width:760px){.efm{grid-template-columns:1fr; gap:16px; padding:0 2px}}
-.key span{
-  display:flex; align-items:center; gap:9px;
-  font-family:var(--label); font-weight:400; font-size:.64rem;
-  letter-spacing:.2em; text-transform:uppercase; color:var(--fg-2);
+.eight{
+  font-size:clamp(6rem,14vw,9rem); line-height:.84; letter-spacing:-.05em; padding-right:.03em;
+  background:linear-gradient(135deg,#ffc86b 5%,#ff6b5e 35%,#ff5ec4 65%,#b24dff 95%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
 }
-.key-note b{display:none}
-.key b{
-  flex:none; width:22px; height:22px; display:grid; place-items:center;
-  border-radius:999px; border:1px solid var(--fg); color:var(--fg);
-  font-weight:500; font-size:.6rem; letter-spacing:0;
+.key-note{display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 24px; font-size:.875rem; color:var(--fg2); margin-bottom:14px}
+.ings{border-top:1px solid var(--rule)}
+.ing{
+  display:grid; align-items:center; gap:4px clamp(12px,2vw,24px);
+  grid-template-columns:clamp(26px,3vw,34px) 22px minmax(0,1fr) minmax(84px,auto) auto 28px;
+  padding:13px clamp(4px,1vw,12px);
+  border-bottom:1px solid var(--rule); cursor:pointer; transition:background .25s ease;
 }
+.ing:hover{background:#161617}
+.ing-no{
+  font-family:var(--display); font-weight:600; font-size:clamp(1.5rem,2.4vw,1.875rem); line-height:1;
+  letter-spacing:-.04em; font-variant-numeric:tabular-nums;
+  background:var(--silver); -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.ing-ico{display:flex; color:var(--fg)}
+.ing-ico svg{width:22px; height:22px; display:block}
+/* name and its one-line note share a baseline, so a row is a single line tall */
+.ing-main{display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 14px; min-width:0}
+.ing-name{font-size:1.125rem; line-height:1.25; letter-spacing:-.012em; white-space:nowrap}
+.ing-line{font-size:.875rem; line-height:1.4; color:var(--fg2)}
+.ing-dose{
+  font-family:var(--display); font-weight:600; font-size:clamp(1.125rem,1.8vw,1.3125rem); line-height:1;
+  letter-spacing:-.025em; font-variant-numeric:tabular-nums; white-space:nowrap; text-align:right;
+}
+.ing-dose i{font-style:normal; font-size:.65em; font-weight:400; letter-spacing:-.01em; color:var(--fg2); margin-left:3px}
+.ing-tags{display:flex; align-items:center; gap:6px}
+.ing-tags b{flex:none; width:10px; height:10px; border-radius:50%; background:var(--c); font-size:0; overflow:hidden}
+.ing-tags b:not(.on){background:transparent; box-shadow:inset 0 0 0 1px rgba(255,255,255,.24)}
+.ing-plus{
+  flex:none; width:28px; height:28px; border-radius:50%; background:#333336; color:#f5f5f7;
+  display:grid; place-items:center; transition:background .2s ease;
+}
+.ing-plus svg{width:12px; height:12px; display:block}
+.ing:hover .ing-plus{background:#48484a}
+.ings-hint{margin-top:18px; font-size:.875rem; color:var(--fg2)}
 .rec-close{
-  display:grid; gap:20px clamp(24px,4vw,60px); grid-template-columns:1.1fr 1fr;
-  align-items:start; margin-top:clamp(34px,5vw,58px);
-  padding-top:clamp(24px,3.6vw,36px); border-top:1px solid var(--rule-2);
+  display:grid; gap:20px clamp(24px,5vw,72px); grid-template-columns:1fr 1.2fr; align-items:start;
+  margin-top:var(--head);
 }
 .rec-close .big{
-  font-family:var(--display); font-weight:700; font-size:clamp(1.3rem,3vw,2rem);
-  line-height:1.08; letter-spacing:-.035em; max-width:21ch;
+  font-family:var(--display); font-weight:600; font-size:clamp(1.25rem,2vw,1.5rem);
+  line-height:1.15; letter-spacing:-.018em; max-width:20ch; text-wrap:balance;
 }
-.rec-note{color:var(--fg-2); font-size:.96rem; font-weight:300; max-width:52ch}
-.rec-foot{margin-top:26px; font-size:.78rem; color:var(--fg-2); font-weight:300; max-width:70ch}
+.rec-note{color:var(--fg2); font-size:.875rem; line-height:1.5; max-width:60ch}
+.rec-foot{
+  margin-top:var(--head); padding-top:18px; border-top:1px solid var(--rule);
+  font-size:.75rem; line-height:1.4; color:var(--fg2); max-width:none;
+}
+
+/* ---------- vision ---------- */
+.vision-band{padding-top:0}
+.stack{display:grid; gap:clamp(12px,1.6vw,20px)}
+.vision-head{padding-block:var(--block) var(--head)}
+.vision{
+  display:grid; gap:2px; margin-top:6px;
+  font-family:var(--display); font-weight:600; color:var(--fg2);
+  font-size:clamp(1.3125rem,2.6vw,1.75rem); line-height:1.2; letter-spacing:-.016em;
+}
+.vision .vision-last{color:var(--fg)}
+.duo{display:grid; gap:clamp(12px,1.6vw,20px); grid-template-columns:1fr 1fr}
 
 /* ---------- data sheets ---------- */
-.ing[data-ing]{cursor:pointer}
-.ing[data-ing]:focus-visible{outline:2px solid var(--hi); outline-offset:-2px}
-.ings-hint{margin:14px 6px 0; font-family:var(--label); font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; color:var(--fg-2)}
+.ing[data-ing]:focus-visible{outline:2px solid var(--link); outline-offset:3px}
 dialog.sheet{
-  width:min(900px,calc(100vw - 24px)); max-width:none; max-height:min(92vh,calc(100dvh - 24px));
-  padding:0; border:1px solid var(--rule-2); border-radius:6px; background:var(--ground); color:var(--fg);
+  width:min(880px,calc(100vw - 24px)); max-width:none; max-height:min(92vh,calc(100dvh - 24px));
+  padding:0; border:0; border-radius:var(--r); background:#1d1d1f; color:var(--fg);
+  box-shadow:0 30px 90px rgba(0,0,0,.55);
 }
 dialog.sheet[open]{display:flex; flex-direction:column}
-dialog.sheet::backdrop{background:rgba(0,0,0,.72); backdrop-filter:blur(4px)}
+dialog.sheet::backdrop{background:rgba(0,0,0,.56); -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px)}
 .sh-head{
   display:grid; grid-template-columns:1fr auto; gap:6px 20px; align-items:start;
-  padding:clamp(18px,3vw,28px) clamp(18px,3.4vw,34px) 18px; border-bottom:1px solid var(--rule-2); background:var(--surface);
+  padding:clamp(22px,3.4vw,40px) clamp(20px,4vw,48px) 20px;
 }
-.sh-id{font-family:var(--label); font-size:.66rem; letter-spacing:.24em; text-transform:uppercase; color:var(--fg-2)}
-.sh-head h2{font-weight:800; font-size:clamp(1.5rem,4vw,2.3rem); line-height:1.02; letter-spacing:-.035em; margin-top:8px}
-.sh-sci{margin-top:8px; font-style:italic; font-weight:300; color:var(--fg-2); font-size:.95rem}
+.sh-id{font-size:.875rem; font-weight:600; color:var(--fg2)}
+.sh-head h2{font-size:clamp(1.75rem,4.4vw,2.5rem); line-height:1.08; letter-spacing:-.022em; margin-top:6px}
+.sh-sci{margin-top:8px; color:var(--fg2); font-size:1.0625rem; line-height:1.35}
 .sh-close{
-  font-family:var(--label); font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; cursor:pointer;
-  background:none; color:var(--fg); border:1px solid var(--rule-2); border-radius:999px; padding:9px 16px;
+  width:36px; height:36px; border-radius:50%; border:0; padding:0; cursor:pointer;
+  background:#333336; color:#f5f5f7; display:grid; place-items:center; transition:background .2s ease;
 }
-.sh-close:hover{background:var(--fg); color:var(--ground)}
-.sh-body{overflow:auto; padding:0 clamp(18px,3.4vw,34px) clamp(22px,3vw,32px); overscroll-behavior:contain}
-.sh-top{display:grid; grid-template-columns:auto 1fr; gap:10px clamp(20px,4vw,48px); align-items:end; padding:22px 0; border-bottom:1px solid var(--rule)}
-.sh-dose{font-family:var(--display); font-weight:700; font-size:clamp(2rem,6vw,3.2rem); line-height:.95; letter-spacing:-.04em; font-variant-numeric:tabular-nums; white-space:nowrap}
-.sh-dose small{display:block; margin-top:8px; font-family:var(--label); font-weight:400; font-size:.62rem; letter-spacing:.22em; text-transform:uppercase; color:var(--fg-2)}
-.sh-grade{justify-self:end; text-align:right; font-family:var(--label); font-size:.62rem; letter-spacing:.22em; text-transform:uppercase; color:var(--fg-2)}
-.sh-grade b{display:block; margin-top:6px; font-family:var(--display); font-weight:700; font-size:1.05rem; letter-spacing:-.01em; text-transform:none; color:var(--fg)}
-.sh-sec{padding-top:24px}
-.sh-sec h3{font-family:var(--label); font-weight:500; font-size:.68rem; letter-spacing:.24em; text-transform:uppercase; color:var(--fg-2); margin-bottom:10px}
-.sh-sec p,.sh-sec li{font-size:.97rem; font-weight:300; line-height:1.6; color:var(--fg)}
-.sh-sec ul{display:grid; gap:7px}
-.sh-sec ul li{padding-left:16px; position:relative}
-.sh-sec ul li::before{content:""; position:absolute; left:0; top:.72em; width:6px; height:1px; background:var(--fg-2)}
-.sh-spec{display:grid; grid-template-columns:minmax(120px,190px) 1fr; border-top:1px solid var(--rule)}
-.sh-spec dt,.sh-spec dd{margin:0; padding:9px 0; border-bottom:1px solid var(--rule); font-size:.92rem; line-height:1.5}
-.sh-spec dt{font-family:var(--label); font-size:.64rem; letter-spacing:.2em; text-transform:uppercase; color:var(--fg-2); padding-top:12px; padding-right:14px}
-.sh-spec dd{font-weight:300; font-variant-numeric:tabular-nums}
-.sh-tbl{width:100%; border-collapse:collapse; font-size:.88rem; line-height:1.5}
-.sh-tbl th{font-family:var(--label); font-weight:500; font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:var(--fg-2); text-align:left; padding:0 14px 8px 0; border-bottom:1px solid var(--rule-2); white-space:nowrap}
-.sh-tbl td{vertical-align:top; padding:11px 14px 11px 0; border-bottom:1px solid var(--rule); font-weight:300}
-.sh-tbl td:first-child{font-weight:500; white-space:nowrap}
+.sh-close:hover{background:#48484a}
+.sh-close svg{width:14px; height:14px; display:block}
+.sh-body{overflow:auto; padding:0 clamp(20px,4vw,48px) clamp(24px,3.4vw,40px); overscroll-behavior:contain}
+.sh-top{
+  display:grid; grid-template-columns:auto 1fr; gap:10px clamp(20px,4vw,48px); align-items:end;
+  padding:8px 0 24px; border-bottom:1px solid var(--rule);
+}
+.sh-dose{
+  font-family:var(--display); font-weight:600; font-size:clamp(2.5rem,7vw,4rem); line-height:1;
+  letter-spacing:-.035em; font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+.sh-dose small{display:block; margin-top:8px; font-family:var(--body); font-weight:400; font-size:.875rem; letter-spacing:-.01em; color:var(--fg2)}
+.sh-grade{justify-self:end; text-align:right; font-size:.875rem; color:var(--fg2)}
+.sh-grade b{display:block; margin-top:4px; font-family:var(--display); font-weight:600; font-size:1.3125rem; letter-spacing:-.012em; color:var(--fg)}
+.sh-sec{padding-top:28px}
+.sh-sec h3{font-size:1.1875rem; line-height:1.2; letter-spacing:-.012em; margin-bottom:10px}
+.sh-sec p,.sh-sec li{font-size:1.0625rem; line-height:1.47; color:var(--fg)}
+.sh-sec ul{display:grid; gap:8px}
+.sh-sec ul li{padding-left:18px; position:relative}
+.sh-sec ul li::before{content:""; position:absolute; left:2px; top:.66em; width:5px; height:5px; border-radius:50%; background:var(--fg2)}
+.sh-spec{display:grid; grid-template-columns:minmax(120px,190px) 1fr; border-top:1px solid var(--rule); margin:0}
+.sh-spec dt,.sh-spec dd{margin:0; padding:10px 0; border-bottom:1px solid var(--rule); font-size:.9375rem; line-height:1.45}
+.sh-spec dt{color:var(--fg2); padding-right:14px}
+.sh-spec dd{font-variant-numeric:tabular-nums}
+.sh-tbl{width:100%; border-collapse:collapse; font-size:.9375rem; line-height:1.45}
+.sh-tbl th{font-weight:400; font-size:.75rem; color:var(--fg2); text-align:left; padding:0 14px 8px 0; border-bottom:1px solid var(--rule); white-space:nowrap}
+.sh-tbl td{vertical-align:top; padding:12px 14px 12px 0; border-bottom:1px solid var(--rule)}
+.sh-tbl td:first-child{font-weight:600; white-space:nowrap}
 .sh-tbl td:nth-child(3){font-variant-numeric:tabular-nums}
 .sh-tbl tr > :last-child{padding-right:0}
 .sh-refs{counter-reset:r; display:grid; gap:8px}
-.sh-refs li{counter-increment:r; padding-left:34px; position:relative; font-size:.84rem !important; color:var(--fg-2) !important}
+.sh-refs li{counter-increment:r; padding-left:34px; position:relative; font-size:.8125rem !important; color:var(--fg2) !important}
 .sh-refs li::before{content:"[" counter(r) "]"; position:absolute; left:0; top:0; font-variant-numeric:tabular-nums; color:var(--fg)}
-.sh-note{margin-top:26px; padding-top:16px; border-top:1px solid var(--rule-2); font-size:.78rem; font-weight:300; color:var(--fg-2); line-height:1.55}
+.sh-note{margin-top:28px; padding-top:16px; border-top:1px solid var(--rule); font-size:.75rem; color:var(--fg2); line-height:1.4}
 @media (max-width:700px){
   .sh-spec{grid-template-columns:1fr}
   .sh-spec dt{border-bottom:0; padding-bottom:0}
@@ -367,294 +466,280 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.72); backdrop-filter:blur(4px)}
   .sh-tbl,.sh-tbl tbody,.sh-tbl tr,.sh-tbl td{display:block; width:100%}
   .sh-tbl tr{padding:12px 0; border-bottom:1px solid var(--rule)}
   .sh-tbl td{border:0; padding:2px 0; white-space:normal !important}
-  .sh-tbl td[data-l]::before{content:attr(data-l) " "; font-family:var(--label); font-size:.58rem; letter-spacing:.2em; text-transform:uppercase; color:var(--fg-2); margin-right:6px}
+  .sh-tbl td[data-l]::before{content:attr(data-l) " "; font-size:.75rem; font-weight:400; color:var(--fg2); margin-right:6px}
 }
 
 /* ---------- contact ---------- */
-.contact-grid{display:grid; gap:clamp(28px,4vw,60px); grid-template-columns:.85fr 1.15fr; align-items:start}
-.contact-aside{display:grid; gap:20px; min-width:0}
-.mailrow{display:flex; flex-wrap:wrap; align-items:center; gap:10px}
+.contact-grid{display:grid; gap:clamp(28px,5vw,72px); grid-template-columns:.85fr 1.15fr; align-items:start}
+.contact-aside{display:grid; gap:22px; min-width:0}
+.contact-aside .lede{font-size:1.1875rem; font-weight:400; line-height:1.42}
+.mail-label{font-size:.875rem; font-weight:600; margin-bottom:10px}
+.mailrow{display:flex; flex-wrap:wrap; align-items:center; gap:12px}
 .mailrow code{
-  font-family:var(--label); font-weight:500; font-size:.92rem; letter-spacing:.02em;
-  background:var(--surface); border:1px solid var(--rule); padding:10px 13px; border-radius:3px;
+  font-family:var(--body); font-size:1.0625rem; letter-spacing:-.016em;
+  background:var(--tile); border:1px solid #424245; padding:11px 16px; border-radius:12px;
   user-select:all; word-break:break-all;
 }
-form{display:grid; gap:16px; min-width:0}
-.form-fields{display:grid; gap:16px; min-width:0}
-.btn[disabled]{opacity:.6; cursor:default}
-.row{display:grid; gap:16px; grid-template-columns:1fr 1fr}
+form{display:grid; gap:18px; min-width:0; background:var(--tile); border-radius:var(--r); padding:clamp(22px,3.4vw,40px)}
+.form-fields{display:grid; gap:18px; min-width:0}
+.row{display:grid; gap:18px; grid-template-columns:1fr 1fr}
 .field{display:grid; gap:7px; min-width:0}
-label{
-  font-family:var(--label); font-weight:400; font-size:.64rem;
-  letter-spacing:.22em; text-transform:uppercase; color:var(--fg-2);
-}
+.field label{font-size:.875rem; font-weight:600; color:var(--fg)}
 input,select,textarea{
-  font-family:var(--label); font-size:1rem; font-weight:300; color:var(--fg);
-  background:var(--surface); border:1px solid var(--rule); border-radius:3px;
-  padding:13px 14px; width:100%; min-width:0;
+  font-family:var(--body); font-size:1.0625rem; letter-spacing:-.016em; color:var(--fg);
+  background:#1d1d1f; border:1px solid #424245; border-radius:12px;
+  padding:15px 16px; width:100%; min-width:0;
 }
-textarea{resize:vertical; min-height:150px; line-height:1.6}
-input::placeholder,textarea::placeholder{color:rgba(142,142,140,.7)}
-input:focus,select:focus,textarea:focus{border-color:var(--rule-2); outline:none}
-input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--hi); outline-offset:2px}
-.btn{
-  font-family:var(--label); font-weight:500; font-size:.74rem;
-  letter-spacing:.22em; text-transform:uppercase; cursor:pointer;
-  background:var(--fg); color:var(--ground); border:1px solid var(--fg);
-  padding:15px 26px; border-radius:999px; text-decoration:none; display:inline-block; text-align:center;
-  transition:background .2s ease, color .2s ease;
-}
-.btn:hover{background:var(--hi); border-color:var(--hi)}
-.btn.ghost{background:transparent; color:var(--fg); border-color:var(--rule-2)}
-.btn.ghost:hover{background:var(--fg); color:var(--ground); border-color:var(--fg)}
-.err{color:var(--hi); font-size:.85rem; font-weight:500}
-.ready{
-  border:1px solid var(--rule-2); border-radius:4px; padding:clamp(18px,2.6vw,24px);
-  display:grid; gap:16px; background:var(--surface); margin-top:6px;
-}
-.ready h3{font-weight:700; font-size:1.05rem; letter-spacing:-.02em}
-.ready textarea{min-height:190px; font-size:.9rem}
+textarea{resize:vertical; min-height:150px; line-height:1.47}
+input::placeholder,textarea::placeholder{color:#86868b}
+input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.err{color:#ff6961; font-size:.875rem; font-weight:600}
+.ready{border-radius:18px; padding:clamp(18px,2.6vw,26px); display:grid; gap:16px; background:#1d1d1f; margin-top:6px}
+.ready h3{font-size:1.3125rem; letter-spacing:-.012em}
+.ready textarea{min-height:190px; font-size:.9375rem; background:#161617}
 .actions{display:flex; flex-wrap:wrap; gap:12px}
-.status{font-size:.84rem; color:var(--fg-2); font-weight:300}
+.status{font-size:.875rem; color:var(--fg2)}
 
 /* ---------- footer ---------- */
-.foot{border-top:1px solid var(--rule); padding-block:clamp(36px,4.5vw,58px); color:var(--fg)}
-.foot-top{display:flex; flex-wrap:wrap; gap:26px; align-items:flex-start; justify-content:space-between}
-.foot .wd{width:150px}
-.foot-nav{display:flex; flex-wrap:wrap; gap:20px}
-.foot-nav a{
-  font-family:var(--label); font-weight:400; font-size:.68rem; letter-spacing:.22em;
-  text-transform:uppercase; text-decoration:none; color:var(--fg-2);
-}
-.foot-nav a:hover{color:var(--hi)}
-.foot-bottom{
-  display:flex; flex-wrap:wrap; gap:12px 30px; justify-content:space-between;
-  margin-top:32px; padding-top:20px; border-top:1px solid var(--rule);
-  font-size:.78rem; color:var(--fg-2); font-weight:300;
-}
+.foot{background:var(--bg); color:var(--fg2); border-top:1px solid var(--rule); font-size:.75rem; line-height:1.4; letter-spacing:-.005em; padding-block:20px 30px}
+.foot-notes{padding-bottom:16px; border-bottom:1px solid var(--rule)}
+.foot-top{display:flex; flex-wrap:wrap; gap:16px 30px; align-items:center; justify-content:space-between; padding-block:20px}
+.foot-brand{display:flex; align-items:center; gap:14px; color:var(--fg)}
+.foot .wd{width:118px}
+.foot-line{color:var(--fg2)}
+.foot-nav{display:flex; flex-wrap:wrap; gap:8px 24px}
+.foot-nav a{text-decoration:none; color:#d2d2d7}
+.foot-nav a:hover{text-decoration:underline}
+.foot-bottom{display:flex; flex-wrap:wrap; gap:6px 24px; justify-content:space-between; padding-top:16px; border-top:1px solid var(--rule)}
 
 /* ---------- responsive ---------- */
 @media (max-width:900px){
   .contact-grid{grid-template-columns:1fr}
   .rec-close{grid-template-columns:1fr}
-  .ing{
-    grid-template-columns:44px 1fr auto; gap:8px 14px; padding:19px 2px;
-    grid-template-areas:"no name dose" "no line line" "no tags ico";
+  .store-grid{grid-template-columns:1fr}
+  .store-gallery{position:static}
+  .incan-list{grid-template-columns:1fr}
+  .viewer{width:100%; aspect-ratio:auto; height:clamp(200px,58vw,300px); border-radius:0}
+  .viewer img{
+    object-fit:contain;
+    -webkit-mask-image:linear-gradient(#000 80%,rgba(0,0,0,0) 98%),linear-gradient(90deg,rgba(0,0,0,0),#000 5%,#000 95%,rgba(0,0,0,0));
+    mask-image:linear-gradient(#000 80%,rgba(0,0,0,0) 98%),linear-gradient(90deg,rgba(0,0,0,0),#000 5%,#000 95%,rgba(0,0,0,0));
+    -webkit-mask-composite:source-in; mask-composite:intersect;
   }
-  .ing:hover{padding-left:2px}
-  .key{grid-template-columns:44px 1fr auto; gap:8px 14px; padding:0 2px}
-  .key-legend{grid-column:2; justify-self:start; flex-wrap:wrap; gap:6px 12px !important; white-space:normal}
-  .key-note{grid-column:3; justify-self:end}
-  .ing-no{grid-area:no; align-self:start}
-  .ing-ico{grid-area:ico; justify-content:flex-end; align-self:center}
-  .ing-name{grid-area:name}
-  .ing-dose{grid-area:dose; justify-self:end}
-  .ing-line{grid-area:line}
-  .ing-tags{grid-area:tags; justify-content:flex-start; margin-top:4px}
+  .store-head{margin-bottom:20px}
+  .ing{
+    grid-template-columns:24px minmax(0,1fr) auto; grid-template-areas:"no main dose" "no main tags";
+    align-items:start; gap:6px 12px; padding:11px 2px;
+  }
+  .ing-no{grid-area:no; font-size:1.375rem; padding-top:1px}
+  .ing-ico,.ing-plus{display:none}
+  .ing-main{grid-area:main; display:grid; gap:1px}
+  .ing-name{font-size:1.0625rem; white-space:normal}
+  .ing-line{font-size:.8125rem; line-height:1.35}
+  .ing-dose{grid-area:dose; padding-top:3px; font-size:1.0625rem}
+  .ing-tags{grid-area:tags; justify-self:end; align-self:start; padding-top:2px}
 }
 @media (max-width:760px){
-  .products{grid-template-columns:1fr; gap:34px}
+  .nav{display:none}
+  .head-in{min-height:52px}
+  .brand{--wd:96px; gap:9px}
+  .stat{grid-template-columns:1fr; gap:2px; padding:14px 10px; align-content:start}
+  .stat b{grid-row:auto; font-size:1.5rem}
+  .stat strong{font-size:.8125rem}
+  .stat span{display:none}
+  .efm{grid-template-columns:1fr; gap:10px}
+  .efm div{display:grid; grid-template-columns:4.6rem minmax(0,1fr); gap:12px; align-items:baseline}
+  .efm dt{font-size:1.0625rem}
+  .efm dd{margin:0; max-width:none; font-size:.8125rem; text-wrap:wrap}
   .duo{grid-template-columns:1fr}
-  .specs dd{letter-spacing:.14em; font-size:.6rem}
-  .nav a:not(.cta){padding:10px 7px; font-size:.66rem; letter-spacing:.14em}
-  .brand .wd{width:84px}
   .row{grid-template-columns:1fr}
-  .hero-plate img{aspect-ratio:4/5; object-position:center 44%}
-  .plate img[style*="16/9"]{aspect-ratio:4/3 !important}
-}
-@media (max-width:420px){
-  .nav a:not(.cta){display:none}
+  .media img[style*="2/1"],.media img[style*="16/9"]{aspect-ratio:4/3 !important}
 }
 @media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
   *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important}
-  .ticker-track{animation:none}
 }
 </style>
 </head>
 <body>
+
 <header class="site-head">
   <div class="wrap head-in">
-    <a class="brand" href="#top">
-      <span class="mk" aria-hidden="true"></span>
-      <span class="wd" role="img" aria-label="Concentr8"></span>
-    </a>
+    <a class="brand" href="#top"><span class="mk" aria-hidden="true"></span><span class="wd" role="img" aria-label="Concentr8"></span></a>
     <nav class="nav" aria-label="Main">
-      <a href="#products">Products</a>
-      <a href="#recipe">Recipe</a>
-      <a class="cta" href="#contact">Contact</a>
+      <a href="#products">Flavours</a>
+      <a href="#recipe">Formula</a>
+      <a href="#vision">Vision</a>
+      <a href="#contact">Contact</a>
     </nav>
+    <a class="cta head-cta" href="#buy">Buy</a>
   </div>
 </header>
 
 <main id="top">
+<div id="home">
 
   <!-- HERO -->
-  <section class="hero-plate">
-    <img src="hero-runner.webp" alt="A runner cresting a green ridge under tall clouds" width="2398" height="1640" fetchpriority="high">
-    <div class="hero-copy">
+  <section class="hero">
+    <img class="hero-img" src="hero-runner.webp" alt="A runner cresting a green ridge under tall clouds" width="2398" height="1640" fetchpriority="high">
+    <div class="hero-top">
       <div class="wrap">
-        <span class="mk hero-mark" aria-hidden="true"></span>
         <h1>Make it happen.</h1>
-        <p class="tagline">Energy drink for the desk.</p>
+        <p class="hero-sub">Energy drink for the desk.</p>
+      </div>
+    </div>
+    <div class="hero-bottom">
+      <div class="wrap cta-row">
+        <a class="btn" href="#recipe">Explore the formula</a>
+        <a class="btn ghost" href="#products">Pick your flavour</a>
       </div>
     </div>
   </section>
 
-  <div class="hero-note">
+  <!-- HIGHLIGHTS -->
+  <section class="band" id="highlights">
     <div class="wrap">
-      <p class="note">Built for the hours that actually matter.<br>Revision, deep work, the second half of a long day.</p>
+      <h2 class="statement">Built for the hours that actually matter. <span>Revision, deep work, the second half of a long day.</span></h2>
+      <div class="bento">
+        <div class="stat"><b>140 mg</b><strong>Natural caffeine</strong><span>From guarana.</span></div>
+        <div class="stat"><b>8</b><strong>Actives</strong><span>Energy, focus, mind.</span></div>
+        <div class="stat"><b>250 ml</b><strong>Low sugar</strong><span>One slim can.</span></div>
+      </div>
     </div>
-  </div>
-
-  <div class="wrap">
-    <dl class="specs">
-      <div><dt>140 mg</dt><dd>Natural caffeine</dd></div>
-      <div><dt>8</dt><dd>Actives</dd></div>
-      <div><dt>250 ml</dt><dd>Low sugar</dd></div>
-    </dl>
-  </div>
-
-  <!-- TICKER -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <ul>
-        <li>Energy</li><li>·</li><li>Focus</li><li>·</li><li>Cognition</li><li>·</li>
-        <li>Low sugar</li><li>·</li><li>8 actives</li><li>·</li>
-        <li>Energy drink for the desk</li><li>·</li>
-      </ul>
-      <ul>
-        <li>Energy</li><li>·</li><li>Focus</li><li>·</li><li>Cognition</li><li>·</li>
-        <li>Low sugar</li><li>·</li><li>8 actives</li><li>·</li>
-        <li>Energy drink for the desk</li><li>·</li>
-      </ul>
-    </div>
-  </div>
+  </section>
 
   <!-- PRODUCTS -->
   <section class="band" id="products">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">01 — The product</p>
+      <div class="sec-head center">
+        <p class="eyebrow">The product</p>
+        <h2 class="h2">Pick your flavour.</h2>
       </div>
-      <div class="products">
-        <article class="prod">
-          <div class="shot"><img src="pair-peach.webp" alt="Peach Hibiscus can, front and back" width="1431" height="1789" loading="lazy"></div>
-          <div class="prod-body">
-            <h3>Peach Hibiscus</h3>
-            <p class="note">Peach Hibiscus, a sweet combo with low sugar.</p>
-            <p class="facts"><span>250 ml</span><span>8 actives</span><span>Low sugar</span></p>
-          </div>
-        </article>
-
-        <article class="prod">
-          <div class="shot"><img src="pair-apple.webp" alt="Apple Elderflower can, front and back" width="1431" height="1789" loading="lazy"></div>
-          <div class="prod-body">
-            <h3>Apple Elderflower</h3>
-            <p class="note">Apple Elderflower, for a fresh sip of nature.</p>
-            <p class="facts"><span>250 ml</span><span>8 actives</span><span>Low sugar</span></p>
-          </div>
-        </article>
-
-        <article class="prod">
-          <div class="shot"><img src="pair-passion.webp" alt="Passion-fruit Ylang-Ylang can, front and back" width="1431" height="1789" loading="lazy"></div>
-          <div class="prod-body">
-            <h3>Passion-fruit Ylang-Ylang</h3>
-            <p class="note">Passion-Fruit Ylang-Ylang, the tropical note of the day.</p>
-            <p class="facts"><span>250 ml</span><span>8 actives</span><span>Low sugar</span></p>
-          </div>
-        </article>
+      <div class="lineup">
+        <a class="pick" href="#buy" data-pick="peach">
+          <span class="can"><img src="pair-peach.webp" alt="Peach Hibiscus can" width="1431" height="1789" loading="lazy"></span>
+          <span class="pick-name">Peach Hibiscus</span>
+        </a>
+        <a class="pick" href="#buy" data-pick="apple">
+          <span class="can"><img src="pair-apple.webp" alt="Apple Elderflower can" width="1431" height="1789" loading="lazy"></span>
+          <span class="pick-name">Apple Elderflower</span>
+        </a>
+        <a class="pick" href="#buy" data-pick="passion">
+          <span class="can"><img src="pair-passion.webp" alt="Passion-fruit Ylang-Ylang can" width="1431" height="1789" loading="lazy"></span>
+          <span class="pick-name">Passion-fruit Ylang-Ylang</span>
+        </a>
+      </div>
+      <div class="cta-row">
+        <a class="btn" href="#buy">Buy</a>
+        <a class="btn ghost" href="#recipe">Explore the formula</a>
       </div>
     </div>
-  </section>
-
-  <!-- PLATE -->
-  <section class="plate">
-    <img src="summit.webp" alt="A figure with arms spread under open sky" width="2508" height="1480" loading="lazy" style="aspect-ratio:2/1; object-fit:cover; object-position:center 30%">
-    <div class="plate-cap"><div class="wrap"><p>The hour that makes the difference</p></div></div>
   </section>
 
   <!-- RECIPE -->
   <section class="band recipe" id="recipe">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">02 — The recipe</p>
-        <h2 class="h2">8 Actives</h2>
+        <p class="eyebrow">The recipe</p>
+        <h2 class="eight-title"><span class="eight">8</span> <span>Actives.</span></h2>
         <p class="lede">The perfect mix to unlock the factors of productivity.</p>
       </div>
 
       <dl class="efm">
-        <div><dt><b>E</b>Energy</dt><dd>The ability to stay present in the moment.</dd></div>
-        <div><dt><b>F</b>Focus</dt><dd>The ability to hold your attention on a task.</dd></div>
-        <div><dt><b>M</b>Mind</dt><dd>The ability to use optimal brain power.</dd></div>
+        <div class="t-e"><dt>Energy.</dt><dd>The ability to stay present in the moment.</dd></div>
+        <div class="t-f"><dt>Focus.</dt><dd>The ability to hold your attention on a task.</dd></div>
+        <div class="t-m"><dt>Mind.</dt><dd>The ability to use optimal brain power.</dd></div>
       </dl>
 
-      <div class="key">
-        <span class="key-note">Per 250 ml</span>
-      </div>
+      <p class="key-note"><span>Per 250 ml</span><span>A filled dot shows what each active supports.</span></p>
       <ol class="ings">
         <li class="ing" data-ing="caffeine" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Natural caffeine, 140 mg. Open the data sheet.">
-          <span class="ing-no">01</span>
+          <span class="ing-no">1</span>
           <span class="ing-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 2.4 6 13.6h4.6L9.9 21.6 18 10.2h-4.7z"/></svg></span>
-          <h3 class="ing-name">Natural caffeine</h3>
+          <div class="ing-main">
+            <h3 class="ing-name">Natural caffeine</h3>
+            <p class="ing-line">From guarana, standardised to 22% caffeine.</p>
+          </div>
           <span class="ing-dose">140<i>mg</i></span>
-          <p class="ing-line">From guarana, standardised to 22% caffeine.</p>
-          <span class="ing-tags"><b class="on">E</b><b class="on">F</b><b class="on">M</b></span>
+          <span class="ing-tags"><b class="t-e on" title="Energy">Energy</b><b class="t-f on" title="Focus">Focus</b><b class="t-m on" title="Mind">Mind</b></span>
+          <span class="ing-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2.5v11M2.5 8h11"/></svg></span>
         </li>
         <li class="ing" data-ing="taurine" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Taurine, 1000 mg. Open the data sheet.">
-          <span class="ing-no">02</span>
+          <span class="ing-no">2</span>
           <span class="ing-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.6" cy="8.2" r="2.3"/><circle cx="12" cy="13.2" r="2.3"/><circle cx="18.4" cy="7.4" r="2.3"/><path d="M7.4 9.6 10.2 11.8M13.9 11.8 16.6 9"/></svg></span>
-          <h3 class="ing-name">Taurine</h3>
+          <div class="ing-main">
+            <h3 class="ing-name">Taurine</h3>
+            <p class="ing-line">An amino acid that supports nerve signalling.</p>
+          </div>
           <span class="ing-dose">1000<i>mg</i></span>
-          <p class="ing-line">An amino acid that supports nerve signalling.</p>
-          <span class="ing-tags"><b class="on">E</b><b>F</b><b class="on">M</b></span>
+          <span class="ing-tags"><b class="t-e on" title="Energy">Energy</b><b class="t-f">Focus</b><b class="t-m on" title="Mind">Mind</b></span>
+          <span class="ing-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2.5v11M2.5 8h11"/></svg></span>
         </li>
         <li class="ing" data-ing="theanine" tabindex="0" role="button" aria-haspopup="dialog" aria-label="L-theanine, 250 mg. Open the data sheet.">
-          <span class="ing-no">03</span>
+          <span class="ing-no">3</span>
           <span class="ing-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 3.6c0 9-5.6 14.2-11.2 14.2a5.6 5.6 0 0 1 0-11.2c5.6 0 11.2-1 11.2-3z"/><path d="M3.6 21c3.2-6.4 7.4-9.6 12.6-11.6"/></svg></span>
-          <h3 class="ing-name">L-theanine</h3>
+          <div class="ing-main">
+            <h3 class="ing-name">L-theanine</h3>
+            <p class="ing-line">From green tea extract, 60% L-theanine. Softens the lift.</p>
+          </div>
           <span class="ing-dose">250<i>mg</i></span>
-          <p class="ing-line">From green tea extract, 60% L-theanine. Softens the lift.</p>
-          <span class="ing-tags"><b>E</b><b class="on">F</b><b class="on">M</b></span>
+          <span class="ing-tags"><b class="t-e">Energy</b><b class="t-f on" title="Focus">Focus</b><b class="t-m on" title="Mind">Mind</b></span>
+          <span class="ing-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2.5v11M2.5 8h11"/></svg></span>
         </li>
         <li class="ing" data-ing="vitamins" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Vitamin Blend (B+C+D), 614 mg. Open the data sheet.">
-          <span class="ing-no">04</span>
+          <span class="ing-no">4</span>
           <span class="ing-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 20.1 7.3v9.4L12 21.4 3.9 16.7V7.3z"/><circle cx="12" cy="12" r="2.7"/></svg></span>
-          <h3 class="ing-name">Vitamin Blend (B+C+D)</h3>
+          <div class="ing-main">
+            <h3 class="ing-name">Vitamin Blend (B+C+D)</h3>
+            <p class="ing-line">All eight B vitamins, C and D3. Turns what you ate into energy.</p>
+          </div>
           <span class="ing-dose">614<i>mg</i></span>
-          <p class="ing-line">All eight B vitamins, C and D3. Turns what you ate into energy.</p>
-          <span class="ing-tags"><b class="on">E</b><b class="on">F</b><b class="on">M</b></span>
+          <span class="ing-tags"><b class="t-e on" title="Energy">Energy</b><b class="t-f on" title="Focus">Focus</b><b class="t-m on" title="Mind">Mind</b></span>
+          <span class="ing-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2.5v11M2.5 8h11"/></svg></span>
         </li>
         <li class="ing" data-ing="ginger" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Ginger extract, 400 mg. Open the data sheet.">
-          <span class="ing-no">05</span>
+          <span class="ing-no">5</span>
           <span class="ing-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.8 3.4c-3.2 1.1-4.8 3.6-4.8 6.4 0 1.5.5 2.7.5 3.9 0 2.3-1.6 3.9-1.6 6.3"/><path d="M10 9.9C7.9 8.7 5.9 8.9 4.3 10.4"/><path d="M10.4 15.2c2-1.3 4.1-1.3 6 0"/></svg></span>
-          <h3 class="ing-name">Ginger extract</h3>
+          <div class="ing-main">
+            <h3 class="ing-name">Ginger extract</h3>
+            <p class="ing-line">5% gingerols. Keeps it easy on an empty stomach.</p>
+          </div>
           <span class="ing-dose">400<i>mg</i></span>
-          <p class="ing-line">5% gingerols. Keeps it easy on an empty stomach.</p>
-          <span class="ing-tags"><b class="on">E</b><b class="on">F</b><b>M</b></span>
+          <span class="ing-tags"><b class="t-e on" title="Energy">Energy</b><b class="t-f on" title="Focus">Focus</b><b class="t-m">Mind</b></span>
+          <span class="ing-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2.5v11M2.5 8h11"/></svg></span>
         </li>
         <li class="ing" data-ing="ginseng" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Panax ginseng, 200 mg. Open the data sheet.">
-          <span class="ing-no">06</span>
+          <span class="ing-no">6</span>
           <span class="ing-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.4V8.6"/><path d="M12 8.6c0-3.3 2.5-5.6 5.6-5.6 0 3.3-2.5 5.6-5.6 5.6z"/><path d="M12 13.2c0-2.7-2.1-4.6-4.6-4.6 0 2.7 2.1 4.6 4.6 4.6z"/></svg></span>
-          <h3 class="ing-name">Panax ginseng</h3>
+          <div class="ing-main">
+            <h3 class="ing-name">Panax ginseng</h3>
+            <p class="ing-line">4% ginsenosides, for when the effort drags.</p>
+          </div>
           <span class="ing-dose">200<i>mg</i></span>
-          <p class="ing-line">4% ginsenosides, for when the effort drags.</p>
-          <span class="ing-tags"><b class="on">E</b><b>F</b><b class="on">M</b></span>
+          <span class="ing-tags"><b class="t-e on" title="Energy">Energy</b><b class="t-f">Focus</b><b class="t-m on" title="Mind">Mind</b></span>
+          <span class="ing-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2.5v11M2.5 8h11"/></svg></span>
         </li>
         <li class="ing" data-ing="magnesium" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Magnesium, 250 mg. Open the data sheet.">
-          <span class="ing-no">07</span>
+          <span class="ing-no">7</span>
           <span class="ing-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8c3.9 4.2 6 7.6 6 10.4a6 6 0 0 1-12 0c0-2.8 2.1-6.2 6-10.4z"/><path d="M12 10.6v5M9.5 13.1h5"/></svg></span>
-          <h3 class="ing-name">Magnesium</h3>
+          <div class="ing-main">
+            <h3 class="ing-name">Magnesium</h3>
+            <p class="ing-line">As citrate. Steadies the nervous system under pressure.</p>
+          </div>
           <span class="ing-dose">250<i>mg</i></span>
-          <p class="ing-line">As citrate. Steadies the nervous system under pressure.</p>
-          <span class="ing-tags"><b class="on">E</b><b class="on">F</b><b class="on">M</b></span>
+          <span class="ing-tags"><b class="t-e on" title="Energy">Energy</b><b class="t-f on" title="Focus">Focus</b><b class="t-m on" title="Mind">Mind</b></span>
+          <span class="ing-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2.5v11M2.5 8h11"/></svg></span>
         </li>
         <li class="ing" data-ing="lionsmane" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Lion's Mane, 150 mg. Open the data sheet.">
-          <span class="ing-no">08</span>
+          <span class="ing-no">8</span>
           <span class="ing-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 10.6a7.2 7.2 0 0 1 14.4 0c0 1.1-.8 1.8-1.9 1.8H6.7c-1.1 0-1.9-.7-1.9-1.8z"/><path d="M7.6 12.4v3.4M10.5 12.4v5.6M13.5 12.4v5.6M16.4 12.4v3.4"/></svg></span>
-          <h3 class="ing-name">Lion's Mane</h3>
+          <div class="ing-main">
+            <h3 class="ing-name">Lion's Mane</h3>
+            <p class="ing-line">The smart mushroom. Clears mental clutter so you think faster, with no extra buzz.</p>
+          </div>
           <span class="ing-dose">150<i>mg</i></span>
-          <p class="ing-line">The smart mushroom. Clears mental clutter so you think faster, with no extra buzz.</p>
-          <span class="ing-tags"><b>E</b><b class="on">F</b><b class="on">M</b></span>
+          <span class="ing-tags"><b class="t-e">Energy</b><b class="t-f on" title="Focus">Focus</b><b class="t-m on" title="Mind">Mind</b></span>
+          <span class="ing-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2.5v11M2.5 8h11"/></svg></span>
         </li>
       </ol>
       <p class="ings-hint">Select an active to open its data sheet.</p>
@@ -669,32 +754,39 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
   </section>
 
   <!-- VISION -->
-  <section class="band" style="padding-bottom:0">
+  <section class="band vision-band" id="vision">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">03 — The vision</p>
+      <div class="tile media">
+        <img src="summit.webp" alt="A figure with arms spread under open sky" width="2508" height="1480" loading="lazy" style="aspect-ratio:2/1; object-position:center 30%">
+        <div class="cap"><p class="cap-title">The hour that makes the difference</p></div>
+      </div>
+
+      <div class="sec-head vision-head" style="margin-bottom:0">
+        <p class="eyebrow">The vision</p>
         <h2 class="h2">For people who stay with it</h2>
         <div class="vision">
           <p>Eight actives, one goal.</p>
           <p class="vision-last">Drink it, make it happen.</p>
         </div>
       </div>
-    </div>
-    <div class="duo">
-      <div class="plate"><img src="rug.webp" alt="Two people on a rug marked with the Concentr8 logo" width="1759" height="2196" loading="lazy"></div>
-      <div class="plate"><img src="poster-eyes.webp" alt="Concentr8 poster: a figure walking across a repeated close-up of an eye" width="1683" height="2103" loading="lazy"></div>
-    </div>
-  </section>
 
-  <section class="plate" style="margin-top:clamp(12px,1.8vw,22px)">
-    <img src="poster-mile.webp" alt="Concentr8 poster: go the extra mile, it's never crowded" width="1644" height="2191" loading="lazy" style="aspect-ratio:16/9; object-fit:cover; object-position:center 50%">
+      <div class="stack">
+        <div class="duo">
+          <div class="tile media"><img src="rug.webp" alt="Two people on a rug marked with the Concentr8 logo" width="1759" height="2196" loading="lazy" style="aspect-ratio:4/5"></div>
+          <div class="tile media"><img src="poster-eyes.webp" alt="Concentr8 poster: a figure walking across a repeated close-up of an eye" width="1683" height="2103" loading="lazy" style="aspect-ratio:4/5"></div>
+        </div>
+        <div class="tile media">
+          <img src="poster-mile.webp" alt="Concentr8 poster: go the extra mile, it's never crowded" width="1644" height="2191" loading="lazy" style="aspect-ratio:16/9; object-position:center 50%">
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- CONTACT -->
   <section class="band" id="contact">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">04 — Contact</p>
+        <p class="eyebrow">Contact</p>
         <h2 class="h2">Talk to us</h2>
       </div>
 
@@ -702,7 +794,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
         <div class="contact-aside">
           <p class="lede">Stockists, campus partnerships, press, or a question about the formula. Write to the team and someone picks it up.</p>
           <div>
-            <p class="eyebrow" style="margin-bottom:10px">Email</p>
+            <p class="mail-label">Email</p>
             <div class="mailrow">
               <code id="addr">info@concentr8.eu</code>
               <button class="btn ghost" type="button" id="copyAddr">Copy address</button>
@@ -762,63 +854,253 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
       </div>
     </div>
   </section>
+</div>
+
+<!-- PRODUCT PAGE, shown at #buy -->
+<div id="buy" hidden>
+  <section class="band store-band">
+    <div class="wrap">
+      <a class="back" href="#products"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1 1 7l6 6"/></svg>Concentr8</a>
+      <div class="store-head">
+        <p class="badge">Coming soon</p>
+        <h1 class="vh">Buy</h1>
+        <p class="lede">Energy drink for the desk.</p>
+        <p class="price">1,99 € per can</p>
+      </div>
+
+      <div class="store-grid">
+        <div class="store-gallery">
+          <div class="viewer" id="viewer" data-f="peach">
+            <img data-f="peach" src="pair-peach.webp" alt="Peach Hibiscus can, front and back" width="1431" height="1789">
+            <img data-f="apple" src="pair-apple.webp" alt="Apple Elderflower can, front and back" width="1431" height="1789">
+            <img data-f="passion" src="pair-passion.webp" alt="Passion-fruit Ylang-Ylang can, front and back" width="1431" height="1789">
+          </div>
+        </div>
+
+        <div class="store-config">
+          <fieldset class="opts">
+            <legend class="opts-title">Flavour. <span>Which one is yours?</span></legend>
+            <label class="opt">
+              <input type="radio" name="flavour" id="fPeach" value="peach" checked>
+              <span class="opt-body">
+                <span class="sw sw-peach" aria-hidden="true"></span>
+                <span class="opt-name">Peach Hibiscus</span>
+                <span class="opt-note">Peach Hibiscus, a sweet combo with low sugar.</span>
+              </span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="flavour" id="fApple" value="apple">
+              <span class="opt-body">
+                <span class="sw sw-apple" aria-hidden="true"></span>
+                <span class="opt-name">Apple Elderflower</span>
+                <span class="opt-note">Apple Elderflower, for a fresh sip of nature.</span>
+              </span>
+            </label>
+            <label class="opt">
+              <input type="radio" name="flavour" id="fPassion" value="passion">
+              <span class="opt-body">
+                <span class="sw sw-passion" aria-hidden="true"></span>
+                <span class="opt-name">Passion-fruit Ylang-Ylang</span>
+                <span class="opt-note">Passion-Fruit Ylang-Ylang, the tropical note of the day.</span>
+              </span>
+            </label>
+          </fieldset>
+
+          <div class="step">
+            <h2 class="opts-title" id="qtyLabel">Quantity. <span>How many cans?</span></h2>
+            <div class="stepper" role="group" aria-labelledby="qtyLabel">
+              <button type="button" id="qtyMinus" aria-label="One can fewer"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 7h10"/></svg></button>
+              <output id="qty" aria-live="polite">1</output>
+              <button type="button" id="qtyPlus" aria-label="One can more"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></button>
+            </div>
+          </div>
+
+          <div class="tile summary">
+            <h2>Your Concentr8</h2>
+            <dl class="sum-rows">
+              <div><dt>Flavour</dt><dd id="sumFlavour">Peach Hibiscus</dd></div>
+              <div><dt>Size</dt><dd>250 ml can</dd></div>
+              <div><dt>Quantity</dt><dd id="sumQty">1 can</dd></div>
+              <div><dt>Price</dt><dd>1,99 € per can</dd></div>
+              <div class="sum-total"><dt>Total</dt><dd id="sumTotal">1,99 €</dd></div>
+            </dl>
+            <button class="btn buy-btn" type="button" id="buyBtn" aria-expanded="false" aria-controls="notify">Coming soon</button>
+            <form class="notify" id="notify" novalidate hidden>
+              <p class="notify-lead">Leave your email and we'll tell you when Concentr8 goes on sale.</p>
+              <div class="notify-row">
+                <label class="vh" for="nEmail">Email</label>
+                <input id="nEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+                <button class="btn" type="submit" id="notifyBtn">Notify me</button>
+              </div>
+              <p class="err" id="notifyErr" hidden></p>
+            </form>
+            <div class="ready" id="notifyDone" hidden>
+              <h3>You're on the list</h3>
+              <p class="status">We'll email <strong id="notifyAddr"></strong> when Concentr8 goes on sale.</p>
+            </div>
+            <div class="ready" id="notifyFail" hidden>
+              <h3>That didn't go through</h3>
+              <p class="status">Your email was not saved. Write to <strong>info@concentr8.eu</strong> and we'll add you to the list.</p>
+              <div class="actions"><a class="btn ghost" href="mailto:info@concentr8.eu?subject=Concentr8%20launch%20updates">Open in mail app</a></div>
+            </div>
+            <p class="status">Concentr8 is not on sale yet. To stock it or ask a question, <a href="#contact">talk to us</a>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="incan">
+        <h2 class="h3">In every can.</h2>
+        <p class="facts"><span>250 ml</span><span>8 actives</span><span>Low sugar</span><span>140 mg natural caffeine</span></p>
+        <dl class="incan-list">
+          <div><dt>Natural caffeine</dt><dd>140 mg</dd></div>
+          <div><dt>Taurine</dt><dd>1000 mg</dd></div>
+          <div><dt>L-theanine</dt><dd>250 mg</dd></div>
+          <div><dt>Vitamin Blend (B+C+D)</dt><dd>614 mg</dd></div>
+          <div><dt>Ginger extract</dt><dd>400 mg</dd></div>
+          <div><dt>Panax ginseng</dt><dd>200 mg</dd></div>
+          <div><dt>Magnesium</dt><dd>250 mg</dd></div>
+          <div><dt>Lion's Mane</dt><dd>150 mg</dd></div>
+        </dl>
+        <p class="incan-note">High caffeine content. Not recommended for children or for pregnant or breastfeeding women. Concentr8 is a food, not a medicine.</p>
+      </div>
+    </div>
+  </section>
+</div>
 </main>
 
 <dialog class="sheet" id="sheet" aria-labelledby="shName">
   <div class="sh-head">
     <div><p class="sh-id" id="shId"></p><h2 id="shName"></h2><p class="sh-sci" id="shSci"></p></div>
-    <button class="sh-close" type="button" id="shClose">Close</button>
+    <button class="sh-close" type="button" id="shClose" aria-label="Close"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12"/></svg></button>
   </div>
   <div class="sh-body" id="shBody"></div>
 </dialog>
 
-
 <footer class="foot">
   <div class="wrap">
+    <p class="foot-notes">High caffeine content. Not for children or pregnant women.</p>
     <div class="foot-top">
-      <div>
+      <div class="foot-brand">
         <span class="wd" role="img" aria-label="Concentr8"></span>
-        <p class="eyebrow foot-line" style="margin-top:16px">Make it happen.</p>
+        <span class="foot-line">Make it happen.</span>
       </div>
       <nav class="foot-nav" aria-label="Footer">
-        <a href="#products">Products</a>
-        <a href="#recipe">Recipe</a>
+        <a href="#products">Flavours</a>
+        <a href="#recipe">Formula</a>
+        <a href="#vision">Vision</a>
+        <a href="#buy">Buy</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
     <div class="foot-bottom">
       <span>© 2026 Concentr8</span>
       <span>Energy drink for the desk · 250 ml · Low sugar</span>
-      <span>High caffeine content. Not for children or pregnant women.</span>
     </div>
   </div>
 </footer>
 
 <script>
 (function(){
-  // Optically align the logo marks with the type beneath them, in the hero and
-  // the footer: shift each line left by its first glyph's own side bearing.
-  function nudge(el){
-    try{
-      var cs = getComputedStyle(el);
-      var ch = (el.textContent || "").trim().charAt(0);
-      if(!ch) return;
-      var ctx = document.createElement("canvas").getContext("2d");
-      ctx.font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
-      var m = ctx.measureText(ch);
-      if(typeof m.actualBoundingBoxLeft !== "number") return;
-      el.style.marginLeft = m.actualBoundingBoxLeft.toFixed(2) + "px";
-    }catch(e){}
-  }
-  function alignMarks(){
-    var els = document.querySelectorAll(".hero-copy h1, .hero-copy .tagline, .foot .foot-line");
-    for(var i = 0; i < els.length; i++) nudge(els[i]);
-  }
-  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(alignMarks); }
-  else { alignMarks(); }
-  var rt;
-  addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(alignMarks, 150); });
+  // Two views in one document: the home page, and the product page at #buy.
+  var home = document.getElementById("home"), store = document.getElementById("buy");
+  var viewer = document.getElementById("viewer");
+  var radios = document.querySelectorAll('input[name="flavour"]');
+  var sumFlavour = document.getElementById("sumFlavour");
+  var names = { peach: "Peach Hibiscus", apple: "Apple Elderflower", passion: "Passion-fruit Ylang-Ylang" };
 
+  function show(f){ viewer.setAttribute("data-f", f); sumFlavour.textContent = names[f] || ""; }
+  for(var i = 0; i < radios.length; i++){
+    radios[i].addEventListener("change", function(){ if(this.checked) show(this.value); });
+  }
+  // A can on the home page opens the product page with its flavour selected.
+  var picks = document.querySelectorAll("[data-pick]");
+  for(var j = 0; j < picks.length; j++){
+    picks[j].addEventListener("click", function(){
+      var f = this.getAttribute("data-pick");
+      for(var k = 0; k < radios.length; k++){ radios[k].checked = radios[k].value === f; }
+      show(f);
+    });
+  }
+
+  var PRICE_CENTS = 199;
+  var qty = 1, out = document.getElementById("qty"), sumQty = document.getElementById("sumQty");
+  var sumTotal = document.getElementById("sumTotal");
+  function setQty(n){
+    qty = Math.max(1, Math.min(99, n));
+    out.textContent = qty;
+    sumQty.textContent = qty + (qty === 1 ? " can" : " cans");
+    var cents = qty * PRICE_CENTS, rest = cents % 100;
+    sumTotal.textContent = Math.floor(cents / 100) + "," + (rest < 10 ? "0" : "") + rest + " €";
+  }
+  document.getElementById("qtyMinus").addEventListener("click", function(){ setQty(qty - 1); });
+  document.getElementById("qtyPlus").addEventListener("click", function(){ setQty(qty + 1); });
+
+  // "Coming soon" opens a stay-updated form. It posts to the same form endpoint
+  // as the contact section, and only says "on the list" when that request succeeds.
+  var NOTIFY_ENDPOINT = "https://formspree.io/f/myeeobnr";
+  var buyBtn = document.getElementById("buyBtn"), notify = document.getElementById("notify");
+  var nEmail = document.getElementById("nEmail"), notifyBtn = document.getElementById("notifyBtn");
+  var notifyErr = document.getElementById("notifyErr");
+  var notifyDone = document.getElementById("notifyDone"), notifyFail = document.getElementById("notifyFail");
+  buyBtn.addEventListener("click", function(){
+    if(!notifyDone.hidden) return;
+    notify.hidden = false;
+    buyBtn.setAttribute("aria-expanded", "true");
+    nEmail.focus();
+  });
+  notify.addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = nEmail.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+      notifyErr.textContent = "That email address does not look right. Check it and try again.";
+      notifyErr.hidden = false; return;
+    }
+    notifyErr.hidden = true;
+    notifyFail.hidden = true;
+    notifyBtn.disabled = true;
+    notifyBtn.textContent = "Sending…";
+    fetch(NOTIFY_ENDPOINT, {
+      method: "POST",
+      headers: { "Accept": "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: email, topic: "Launch updates",
+        message: "Please tell me when Concentr8 goes on sale. Flavour picked: " + sumFlavour.textContent + ".",
+        _subject: "Concentr8 — Launch updates", _replyto: email
+      })
+    }).then(function(r){
+      if(!r.ok) throw new Error("rejected");
+      notify.hidden = true;
+      document.getElementById("notifyAddr").textContent = email;
+      notifyDone.hidden = false;
+    })["catch"](function(){
+      notifyBtn.disabled = false;
+      notifyBtn.textContent = "Notify me";
+      notifyFail.hidden = false;
+    });
+  });
+
+  var inStore = false;
+  function route(){
+    var h = (location.hash || "").slice(1);
+    var buy = h === "buy";
+    var switched = buy !== inStore;
+    inStore = buy;
+    home.hidden = buy;
+    store.hidden = !buy;
+    if(buy){ if(switched) window.scrollTo({ top: 0, behavior: "instant" }); }
+    else if(h && switched){
+      var el = document.getElementById(h);
+      if(el) el.scrollIntoView({ behavior: "instant" });
+    }
+    else if(switched){ window.scrollTo({ top: 0, behavior: "instant" }); }
+  }
+  addEventListener("hashchange", route);
+  route();
+})();
+</script>
+
+<script>
+(function(){
   // ── Contact form ──────────────────────────────────────────────────────
   // Where messages go, and the address shown on the page.
   var TO = "info@concentr8.eu";
@@ -929,6 +1211,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px soli
 
 })();
 </script>
+
 <script>
 (function(){
   // Data sheets: click an active in the recipe to open its research summary.
