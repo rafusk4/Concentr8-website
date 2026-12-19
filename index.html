@@ -26,6 +26,57 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap">
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://concentr8.eu/#organization",
+      "name": "Concentr8",
+      "url": "https://concentr8.eu/",
+      "logo": "https://concentr8.eu/apple-touch-icon.png",
+      "email": "info@concentr8.eu",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "info@concentr8.eu"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://concentr8.eu/#website",
+      "name": "Concentr8",
+      "url": "https://concentr8.eu/",
+      "publisher": { "@id": "https://concentr8.eu/#organization" }
+    },
+    {
+      "@type": "Product",
+      "@id": "https://concentr8.eu/#product",
+      "name": "Concentr8 energy drink",
+      "description": "A low-sugar sparkling energy drink for studying, revision and deep work. Each 250 ml can holds 140 mg of natural caffeine with <span class="nw">L-theanine</span>, taurine, Panax ginseng, Lion's Mane, magnesium, ginger extract and a B, C and D vitamin blend.",
+      "brand": { "@id": "https://concentr8.eu/#organization" },
+      "category": "Energy drink",
+      "url": "https://concentr8.eu/#buy",
+      "image": [
+        "https://concentr8.eu/cans-peach-fresh.jpg",
+        "https://concentr8.eu/cans-apple-fresh.jpg",
+        "https://concentr8.eu/cans-passion-fresh.jpg"
+      ],
+      "size": "250 ml",
+      "offers": {
+        "@type": "Offer",
+        "url": "https://concentr8.eu/#buy",
+        "price": "1.99",
+        "priceCurrency": "EUR",
+        "availability": "https://schema.org/PreOrder",
+        "seller": { "@id": "https://concentr8.eu/#organization" }
+      }
+    }
+  ]
+}
+</script>
+
 <style>
 /* Layout concept: a product page. Black stages where the can stands alone,
    dark throughout, white for actions,
@@ -403,6 +454,8 @@ ol,ul{margin:0; padding:0; list-style:none}
   font-size:clamp(1.3125rem,2.6vw,1.75rem); line-height:1.2; letter-spacing:-.016em;
 }
 .vision .vision-last{color:var(--fg)}
+.vision-copy{margin-top:14px; max-width:34em; font-size:1.0625rem; line-height:1.47; color:var(--fg2)}
+.nw{white-space:nowrap}
 .duo{display:grid; gap:clamp(12px,1.6vw,20px); grid-template-columns:1fr 1fr}
 
 /* ---------- data sheets ---------- */
@@ -775,6 +828,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
           <p>Eight actives, one goal.</p>
           <p class="vision-last">Drink it, make it happen.</p>
         </div>
+        <p class="vision-copy">Concentr8 is a low-sugar sparkling energy drink for studying, revision and deep work. Each 250&nbsp;ml can pairs 140&nbsp;mg of natural caffeine with <span class="nw">L-theanine</span>, taurine, Panax ginseng, Lion's Mane, magnesium, ginger and a B, C and D vitamin blend, in three flavours: Peach Hibiscus, Apple Elderflower and Passion-fruit Ylang-Ylang.</p>
       </div>
 
       <div class="stack">
