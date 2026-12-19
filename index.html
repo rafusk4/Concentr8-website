@@ -500,6 +500,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
 .ready textarea{min-height:190px; font-size:.9375rem; background:#161617}
 .actions{display:flex; flex-wrap:wrap; gap:12px}
 .status{font-size:.875rem; color:var(--fg2)}
+.form-legal{font-size:.75rem; line-height:1.4; color:var(--fg2)}
+.form-legal a{color:#d2d2d7}
 
 /* ---------- footer ---------- */
 .foot{background:var(--bg); color:var(--fg2); border-top:1px solid var(--rule); font-size:.75rem; line-height:1.4; letter-spacing:-.005em; padding-block:20px 30px}
@@ -518,6 +520,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
 .foot-nav{display:flex; flex-wrap:wrap; gap:8px 24px}
 .foot-nav a{text-decoration:none; color:#d2d2d7}
 .foot-nav a:hover{text-decoration:underline}
+.foot-legal{display:flex; flex-wrap:wrap; gap:6px 24px}
+.foot-legal a{text-decoration:none; color:#d2d2d7}
+.foot-legal a:hover{text-decoration:underline}
 .foot-bottom{display:flex; flex-wrap:wrap; gap:6px 24px; justify-content:space-between; padding-top:16px; border-top:1px solid var(--rule)}
 
 /* ---------- responsive ---------- */
@@ -842,6 +847,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
           <div class="actions" id="formActions">
             <button class="btn" type="submit" id="sendBtn">Send message</button>
           </div>
+          <p class="form-legal">We use your name and email only to reply to you. See our <a href="legal.html#privacy">privacy policy</a>.</p>
 
           <div class="ready" id="sent" hidden>
             <h3>Message sent</h3>
@@ -941,6 +947,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
                 <button class="btn" type="submit" id="notifyBtn">Notify me</button>
               </div>
               <p class="err" id="notifyErr" hidden></p>
+              <p class="form-legal">We'll only use your email to tell you about the launch. Unsubscribe any time. See our <a href="legal.html#privacy">privacy policy</a>.</p>
             </form>
             <div class="ready" id="notifyDone" hidden>
               <h3>You're on the list</h3>
@@ -1007,6 +1014,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
     </div>
     <div class="foot-bottom">
       <span>© 2026 Concentr8</span>
+      <nav class="foot-legal" aria-label="Legal"><a href="legal.html#legal-notice">Legal notice</a><a href="legal.html#privacy">Privacy policy</a></nav>
       <span>Energy drink for the desk · 250 ml · Low sugar</span>
     </div>
   </div>

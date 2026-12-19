@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Legal notice and privacy policy — Concentr8</title>
+<meta name="description" content="Legal notice for concentr8.eu and how Concentr8 handles the personal data you send through its forms.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://concentr8.eu/legal.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+/* Same dark surface and type as the home page, without the web font:
+   this page loads nothing from third parties. */
+:root{
+  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --w:760px;
+  --bg:#000; --fg:#f5f5f7; --fg2:#86868b; --rule:rgba(255,255,255,.16); --tile:#161617; --link:#f5f5f7;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:#000; -webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:76px}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:var(--body); font-size:17px; line-height:1.55; letter-spacing:-.016em;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit; text-underline-offset:2px}
+h1,h2,h3{text-wrap:balance; margin:0; font-family:var(--display); font-weight:600}
+p,ul,dl{margin:0}
+:is(a,button):focus-visible{outline:2px solid var(--link); outline-offset:3px}
+.wrap{
+  width:100%; max-width:calc(var(--w) + 44px); margin-inline:auto;
+  padding-left:max(22px,env(safe-area-inset-left,0px)); padding-right:max(22px,env(safe-area-inset-right,0px));
+}
+.site-head{
+  position:sticky; top:0; z-index:50; background:rgba(22,22,23,.8);
+  -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.head-in{display:flex; align-items:center; gap:20px; min-height:60px}
+.brand{margin-right:auto; display:flex; align-items:center; gap:12px; padding:6px 0; text-decoration:none; --wd:clamp(96px,12vw,130px)}
+.mk,.wd{
+  display:block; background:currentColor;
+  -webkit-mask-position:center; mask-position:center; -webkit-mask-size:contain; mask-size:contain;
+  -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+}
+.mk{aspect-ratio:1180/621; width:calc(var(--wd) * .358); -webkit-mask-image:url(logo-lockup-white.png); mask-image:url(logo-lockup-white.png)}
+.wd{aspect-ratio:908/171; width:var(--wd); -webkit-mask-image:url(wordmark-white.png); mask-image:url(wordmark-white.png)}
+.head-nav{display:flex; gap:20px}
+.head-nav a{font-size:.75rem; text-decoration:none; color:rgba(245,245,247,.8)}
+.head-nav a:hover{color:#fff}
+
+main{padding-block:clamp(48px,7vw,96px)}
+.back{display:inline-flex; align-items:center; gap:6px; font-size:.875rem; text-decoration:none; margin-bottom:32px}
+.back:hover{text-decoration:underline}
+.back svg{width:8px; height:14px}
+h1{font-size:clamp(2.25rem,5.4vw,3.5rem); line-height:1.07; letter-spacing:-.026em}
+.updated{margin-top:12px; color:var(--fg2); font-size:.9375rem}
+.toc{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px}
+.toc a{border:1px solid var(--fg); border-radius:980px; padding:9px 18px; text-decoration:none; font-size:.9375rem}
+.toc a:hover{background:var(--fg); color:#000}
+
+.doc{margin-top:clamp(48px,7vw,80px); padding-top:clamp(32px,4vw,48px); border-top:1px solid var(--rule)}
+.doc > h2{font-size:clamp(1.75rem,3.6vw,2.5rem); line-height:1.1; letter-spacing:-.022em; margin-bottom:8px}
+.doc > .lede{color:var(--fg2); font-size:1.0625rem}
+.doc section{margin-top:36px}
+.doc h3{font-size:1.1875rem; line-height:1.25; letter-spacing:-.012em; margin-bottom:10px}
+.doc p + p,.doc p + ul,.doc ul + p,.doc dl + p,.doc p + dl{margin-top:12px}
+.doc ul{padding:0; list-style:none; display:grid; gap:8px}
+.doc ul li{padding-left:18px; position:relative}
+.doc ul li::before{content:""; position:absolute; left:2px; top:.7em; width:5px; height:5px; border-radius:50%; background:var(--fg2)}
+.facts{display:grid; grid-template-columns:minmax(140px,220px) 1fr; border-top:1px solid var(--rule)}
+.facts dt,.facts dd{margin:0; padding:11px 0; border-bottom:1px solid var(--rule); font-size:.9375rem; line-height:1.45}
+.facts dt{color:var(--fg2); padding-right:14px}
+.tbl{width:100%; border-collapse:collapse; font-size:.9375rem; line-height:1.45; margin-top:4px}
+.tbl th{font-weight:400; font-size:.75rem; color:var(--fg2); text-align:left; padding:0 14px 8px 0; border-bottom:1px solid var(--rule)}
+.tbl td{vertical-align:top; padding:12px 14px 12px 0; border-bottom:1px solid var(--rule)}
+.tbl td:first-child{font-weight:600}
+.tbl tr > :last-child{padding-right:0}
+/* Placeholders the company still has to fill in. Remove the class once filled. */
+.todo{background:#ffd60a; color:#000; border-radius:4px; padding:0 4px; font-weight:600}
+
+.foot{border-top:1px solid var(--rule); color:var(--fg2); font-size:.75rem; padding-block:20px 30px}
+.foot .wrap{display:flex; flex-wrap:wrap; gap:6px 24px; justify-content:space-between}
+.foot a{text-decoration:none; color:#d2d2d7}
+.foot a:hover{text-decoration:underline}
+@media (max-width:640px){
+  .facts{grid-template-columns:1fr}
+  .facts dt{border-bottom:0; padding-bottom:0}
+  .facts dd{padding-top:3px}
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block; width:100%}
+  .tbl tr{padding:12px 0; border-bottom:1px solid var(--rule)}
+  .tbl td{border:0; padding:2px 0}
+  .tbl td[data-l]::before{content:attr(data-l) " "; font-size:.75rem; font-weight:400; color:var(--fg2); margin-right:6px}
+}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="/"><span class="mk" aria-hidden="true"></span><span class="wd" role="img" aria-label="Concentr8"></span></a>
+    <nav class="head-nav" aria-label="On this page">
+      <a href="#legal-notice">Legal notice</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <a class="back" href="/"><svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1 1 7l6 6"/></svg>Concentr8</a>
+    <h1>Legal notice and privacy</h1>
+    <p class="updated">Last updated: 19 December 2026</p>
+    <nav class="toc" aria-label="Sections">
+      <a href="#legal-notice">Legal notice</a>
+      <a href="#privacy">Privacy policy</a>
+    </nav>
+
+    <!-- ───────────────────────── LEGAL NOTICE ───────────────────────── -->
+    <article class="doc" id="legal-notice">
+      <h2>Legal notice</h2>
+      <p class="lede">Who publishes concentr8.eu and who hosts it.</p>
+
+      <section>
+        <h3>Publisher</h3>
+        <dl class="facts">
+          <dt>Company name</dt><dd><span class="todo">[To complete: company name]</span></dd>
+          <dt>Legal form and share capital</dt><dd><span class="todo">[To complete: e.g. SAS with share capital of … €]</span></dd>
+          <dt>Registered office</dt><dd><span class="todo">[To complete: full postal address]</span></dd>
+          <dt>Registration</dt><dd><span class="todo">[To complete: RCS city and number, or SIREN]</span></dd>
+          <dt>VAT number</dt><dd><span class="todo">[To complete: intra-community VAT number]</span></dd>
+          <dt>Email</dt><dd><a href="mailto:info@concentr8.eu">info@concentr8.eu</a></dd>
+          <dt>Phone</dt><dd><span class="todo">[To complete: phone number]</span></dd>
+          <dt>Publication director</dt><dd><span class="todo">[To complete: name of the legal representative]</span></dd>
+        </dl>
+      </section>
+
+      <section>
+        <h3>Hosting</h3>
+        <p>This site is hosted by GitHub, Inc. (GitHub Pages), 88 Colin P Kelly Jr Street, San Francisco, CA 94107, United States. Website: <a href="https://github.com">github.com</a>.</p>
+      </section>
+
+      <section>
+        <h3>Intellectual property</h3>
+        <p>The Concentr8 name, logo, can designs, photographs and texts on this site belong to <span class="todo">[To complete: company name]</span> or are used with permission. You may not reproduce them, in whole or in part, without written consent, except for short quotations with a link to this site.</p>
+      </section>
+
+      <section>
+        <h3>Product information</h3>
+        <p>Concentr8 is not on sale yet. Prices, formula and research summaries on this site are given for information and may change before launch. Concentr8 is a food, not a medicine. High caffeine content: not recommended for children or for pregnant or breastfeeding women.</p>
+      </section>
+    </article>
+
+    <!-- ───────────────────────── PRIVACY POLICY ───────────────────────── -->
+    <article class="doc" id="privacy">
+      <h2>Privacy policy</h2>
+      <p class="lede">What we collect when you write to us or join the launch list, why, and what you can ask us to do with it. This policy follows the EU General Data Protection Regulation (GDPR).</p>
+
+      <section>
+        <h3>Who is responsible</h3>
+        <p>The controller of your data is <span class="todo">[To complete: company name and registered office]</span>. For any question about your data, write to <a href="mailto:info@concentr8.eu">info@concentr8.eu</a>.</p>
+      </section>
+
+      <section>
+        <h3>What we collect and why</h3>
+        <table class="tbl">
+          <thead><tr><th>When</th><th>Data</th><th>Purpose</th><th>Legal basis</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Contact form</td>
+              <td data-l="Data">Name, email address, subject, message</td>
+              <td data-l="Purpose">To read and answer your message</td>
+              <td data-l="Legal basis">Our legitimate interest in answering the people who contact us, or steps you ask for before a contract (GDPR Art. 6(1)(f) and 6(1)(b))</td>
+            </tr>
+            <tr>
+              <td>Launch list (“Notify me”)</td>
+              <td data-l="Data">Email address, the flavour you had selected</td>
+              <td data-l="Purpose">To email you when Concentr8 goes on sale</td>
+              <td data-l="Legal basis">Your consent (GDPR Art. 6(1)(a)), which you can withdraw at any time</td>
+            </tr>
+            <tr>
+              <td>Email you send us directly</td>
+              <td data-l="Data">Your address and what you write</td>
+              <td data-l="Purpose">To answer you</td>
+              <td data-l="Legal basis">Our legitimate interest (GDPR Art. 6(1)(f))</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>The contact form asks only for what we need to reply to you. We do not sell your data, use it for advertising, or make automated decisions about you.</p>
+      </section>
+
+      <section>
+        <h3>Who receives it</h3>
+        <ul>
+          <li>The Concentr8 team members who handle messages.</li>
+          <li><strong>Formspree, Inc.</strong>, which receives the forms on our behalf and forwards them to our mailbox. Formspree stores submissions on Amazon Web Services servers in the United States. See <a href="https://formspree.io/legal/privacy-policy/">Formspree’s privacy policy</a>.</li>
+          <li>Our email provider, <span class="todo">[To complete: email provider for info@concentr8.eu, e.g. Google Workspace, OVH]</span>, which stores the messages in our mailbox.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>Transfers outside the EU</h3>
+        <p>Formspree and our host GitHub are based in the United States. These transfers are covered by the European Commission’s Standard Contractual Clauses or by the providers’ certification under the EU-US Data Privacy Framework. You can ask us for a copy of these safeguards.</p>
+      </section>
+
+      <section>
+        <h3>How long we keep it</h3>
+        <ul>
+          <li>Messages from the contact form or by email: up to 3 years after our last exchange with you.</li>
+          <li>Launch list: until we send the launch announcement or you withdraw your consent, and no longer than 3 years after you signed up.</li>
+          <li>Form submissions are also kept in Formspree’s dashboard; we delete them there on the same schedule.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>Your rights</h3>
+        <p>You can ask to access, correct or delete your data, to restrict or object to its use, and to receive it in a portable format. Where we rely on your consent, you can withdraw it at any time; this does not affect what we did before. To use any of these rights, write to <a href="mailto:info@concentr8.eu">info@concentr8.eu</a>. We answer within one month.</p>
+        <p>If you think we have not respected your rights, you can lodge a complaint with the data protection authority of your EU country. In France this is the CNIL (<a href="https://www.cnil.fr">cnil.fr</a>).</p>
+      </section>
+
+      <section>
+        <h3>Cookies and technical data</h3>
+        <p>This site sets no cookies and uses no analytics or advertising trackers, so there is no cookie banner.</p>
+        <p>As with any website, some technical data is processed when you visit:</p>
+        <ul>
+          <li>GitHub, our host, records your IP address in its server logs for security and to deliver the pages.</li>
+          <li>The home page loads the Inter font from Google Fonts (Google Ireland Ltd. / Google LLC), which receives your IP address to send the font file.</li>
+          <li>When you submit a form, Formspree receives your IP address along with the submission, to block spam.</li>
+        </ul>
+        <p>This is based on our legitimate interest in delivering a working, secure site (GDPR Art. 6(1)(f)).</p>
+      </section>
+
+      <section>
+        <h3>Changes to this policy</h3>
+        <p>We will update this page if what we collect or how we use it changes, and change the date at the top.</p>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Concentr8</span>
+    <span><a href="/">Home</a> · <a href="#legal-notice">Legal notice</a> · <a href="#privacy">Privacy</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
