@@ -191,26 +191,25 @@ ol,ul{margin:0; padding:0; list-style:none}
 .pick{
   display:grid; grid-template-rows:auto 1fr auto; gap:12px; justify-items:center; min-width:0; cursor:pointer;
   padding:clamp(6px,1.4vw,16px) clamp(6px,1.4vw,16px) clamp(12px,1.8vw,20px);
-  text-decoration:none; color:var(--fg); border:1px solid #424245; border-radius:var(--r);
-  transition:border-color .25s ease, box-shadow .25s ease;
+  text-decoration:none; color:var(--fg); border-radius:var(--r); -webkit-tap-highlight-color:transparent;
 }
-.pick-peach{--c:var(--peach); --ct:var(--peach-text)}
-.pick-apple{--c:var(--apple); --ct:var(--apple-text)}
-.pick-passion{--c:var(--passion); --ct:var(--passion-text)}
+.pick-peach{--ct:var(--peach-text)}
+.pick-apple{--ct:var(--apple-text)}
+.pick-passion{--ct:var(--passion-text)}
 .pick .can{width:100%}
-.pick:active{border-color:var(--c); box-shadow:inset 0 0 0 1px var(--c)}
 .pick-go{
   display:inline-flex; align-items:center; gap:7px; padding:9px clamp(8px,3.4vw,15px); border:1px solid var(--accent); border-radius:980px;
   font-size:.875rem; font-weight:500; line-height:1; letter-spacing:-.01em; transition:background .2s ease, color .2s ease;
 }
 .pick-go svg{width:6px; height:10px; display:block}
+.pick.on .pick-go,.pick:focus-visible .pick-go{background:var(--accent-hi); color:#1d1d1f}
 @media (max-width:359px){.pick-go svg{display:none}}
 @media (hover:hover){
-  .pick:hover{border-color:var(--c); box-shadow:inset 0 0 0 1px var(--c)}
   .pick:hover .pick-go{background:var(--accent-hi); color:#1d1d1f}
+  .pick:hover .can{transform:scale(1.05)}
 }
-.can{position:relative; overflow:hidden; aspect-ratio:380/960; transition:transform .5s cubic-bezier(.2,.7,.3,1)}
-.pick:hover .can{transform:translateY(-8px)}
+.can{position:relative; overflow:hidden; aspect-ratio:380/960; transform-origin:50% 100%; transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.pick.on .can,.pick:focus-visible .can{transform:scale(1.05)}
 .can img{position:absolute; left:-50%; top:-4.167%; width:404.21%; max-width:none; height:auto}
 .can::after{
   content:""; position:absolute; inset:0; pointer-events:none;
@@ -1033,6 +1032,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
   for(var i = 0; i < radios.length; i++){
     radios[i].addEventListener("change", function(){ if(this.checked) show(this.value); });
   }
+  // On a touch screen, a finger on a can zooms it and turns its Choose button white.
+  document.querySelectorAll(".pick").forEach(function(p){
+    p.addEventListener("pointerdown", function(){ p.classList.add("on"); });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function(t){ p.addEventListener(t, function(){ p.classList.remove("on"); }); });
+  });
   // A can on the home page opens the product page with its flavour selected.
   var picks = document.querySelectorAll("[data-pick]");
   for(var j = 0; j < picks.length; j++){
