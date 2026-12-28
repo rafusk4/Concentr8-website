@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Concentr8 — Energy drink for the desk</title>
-<meta name="description" content="Concentr8 is a low-sugar sparkling energy drink built for deep work: eight actives, dosed openly, in a 250 ml can.">
+<title>Concentr8 — Energy drink for the mind</title>
+<meta name="description" content="Concentr8 is a zero-sugar sparkling energy drink built for deep work: eight actives, dosed openly, in a 250 ml can.">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://concentr8.eu/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -12,15 +12,15 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Concentr8">
-<meta property="og:title" content="Concentr8 — Energy drink for the desk">
-<meta property="og:description" content="Concentr8 is a low-sugar sparkling energy drink built for deep work: eight actives, dosed openly, in a 250 ml can.">
+<meta property="og:title" content="Concentr8 — Energy drink for the mind">
+<meta property="og:description" content="Concentr8 is a zero-sugar sparkling energy drink built for deep work: eight actives, dosed openly, in a 250 ml can.">
 <meta property="og:url" content="https://concentr8.eu/">
 <meta property="og:image" content="https://concentr8.eu/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Concentr8 — Energy drink for the desk">
-<meta name="twitter:description" content="Concentr8 is a low-sugar sparkling energy drink built for deep work: eight actives, dosed openly, in a 250 ml can.">
+<meta name="twitter:title" content="Concentr8 — Energy drink for the mind">
+<meta name="twitter:description" content="Concentr8 is a zero-sugar sparkling energy drink built for deep work: eight actives, dosed openly, in a 250 ml can.">
 <meta name="twitter:image" content="https://concentr8.eu/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,9 +42,9 @@
   --accent:#f5f5f7;
   --accent-hi:#fff;
   --silver:linear-gradient(180deg,#fff 8%,#a1a1a6 100%);
-  --peach:linear-gradient(135deg,#ff6b5e,#ff9a6b 55%,#ffc86b);
-  --apple:linear-gradient(135deg,#a4e23a,#dcf56c);
-  --passion:linear-gradient(135deg,#b24dff,#ff5ec4 55%,#ffb36b);
+  --peach:#ff4a3d;
+  --apple:#a8f000;
+  --passion:#c03dff;
 
   --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
   --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
@@ -185,8 +185,26 @@ ol,ul{margin:0; padding:0; list-style:none}
   width:min(100%,760px); margin:0 auto var(--head); text-align:center;
 }
 .h3{font-size:clamp(1.75rem,4vw,3rem); line-height:1.08; letter-spacing:-.024em}
-.pick{display:grid; gap:12px; text-decoration:none; color:var(--fg2); min-width:0; transition:color .25s ease}
-.pick:hover{color:var(--fg)}
+.pick{
+  display:grid; grid-template-rows:auto 1fr auto; gap:12px; justify-items:center; min-width:0; cursor:pointer;
+  padding:clamp(6px,1.4vw,16px) clamp(6px,1.4vw,16px) clamp(12px,1.8vw,20px);
+  text-decoration:none; color:var(--fg); border:1px solid #424245; border-radius:var(--r);
+  transition:border-color .25s ease, box-shadow .25s ease;
+}
+.pick-peach{--c:var(--peach)}
+.pick-apple{--c:var(--apple)}
+.pick-passion{--c:var(--passion)}
+.pick .can{width:100%}
+.pick:active{border-color:var(--c); box-shadow:inset 0 0 0 1px var(--c)}
+.pick-go{
+  display:inline-flex; align-items:center; gap:7px; padding:9px clamp(8px,3.4vw,15px); border:1px solid var(--accent); border-radius:980px;
+  font-size:.875rem; font-weight:500; line-height:1; letter-spacing:-.01em; transition:background .2s ease, color .2s ease;
+}
+.pick-go svg{width:6px; height:10px; display:block}
+@media (hover:hover){
+  .pick:hover{border-color:var(--c); box-shadow:inset 0 0 0 1px var(--c)}
+  .pick:hover .pick-go{background:var(--accent-hi); color:#1d1d1f}
+}
 .can{position:relative; overflow:hidden; aspect-ratio:380/960; transition:transform .5s cubic-bezier(.2,.7,.3,1)}
 .pick:hover .can{transform:translateY(-8px)}
 .can img{position:absolute; left:-50%; top:-4.167%; width:404.21%; max-width:none; height:auto}
@@ -197,7 +215,7 @@ ol,ul{margin:0; padding:0; list-style:none}
     linear-gradient(90deg,#000 0,rgba(0,0,0,0) 6%,rgba(0,0,0,0) 94%,#000 100%),
     linear-gradient(#000 0,rgba(0,0,0,0) 4%);
 }
-.pick-name{font-size:.875rem; line-height:1.3; letter-spacing:-.01em; text-wrap:balance; padding-bottom:6px}
+.pick-name{font-size:.875rem; line-height:1.3; letter-spacing:-.01em; font-weight:600; text-wrap:balance}
 
 /* ---------- highlights ---------- */
 .bento{
@@ -210,7 +228,7 @@ ol,ul{margin:0; padding:0; list-style:none}
   max-width:19em; margin-inline:auto; margin-bottom:var(--head);
   text-align:center; text-wrap:balance;
 }
-.statement span{color:var(--fg2)}
+.statement span{display:block; color:var(--fg2)}
 .media img{width:100%; height:auto; object-fit:cover}
 .cap{
   position:absolute; inset:auto 0 0 0; padding:clamp(20px,3.6vw,48px); color:#f5f5f7;
@@ -243,7 +261,7 @@ ol,ul{margin:0; padding:0; list-style:none}
 .back:hover{text-decoration:underline}
 .back svg{width:8px; height:14px; display:block}
 .store-head{display:grid; gap:10px; margin-bottom:var(--head)}
-.badge{font-size:.875rem; font-weight:600; color:#ff9a6b}
+.badge{font-size:.875rem; font-weight:600; color:var(--accent-hi)}
 .store-grid{
   display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
   gap:clamp(24px,5vw,72px); align-items:start;
@@ -301,19 +319,14 @@ ol,ul{margin:0; padding:0; list-style:none}
 .opt{display:block; position:relative; cursor:pointer; min-width:0}
 .opt input{position:absolute; opacity:0; width:1px; height:1px; margin:0}
 .opt-body{
-  display:grid; justify-items:center; align-content:start; gap:8px; height:100%;
-  padding:14px 6px 12px; text-align:center; border:1px solid #424245; border-radius:14px;
+  display:grid; place-items:center; height:100%;
+  padding:16px 6px; text-align:center; border:1px solid #424245; border-radius:14px;
   transition:border-color .2s ease, box-shadow .2s ease;
 }
 .opt:hover .opt-body{border-color:#86868b}
 .opt input:checked + .opt-body{border-color:var(--link); box-shadow:inset 0 0 0 1px var(--link)}
 .opt input:focus-visible + .opt-body{outline:2px solid var(--link); outline-offset:3px}
-.sw{width:22px; height:22px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
-.sw-peach{background:var(--peach)}
-.sw-apple{background:var(--apple)}
-.sw-passion{background:var(--passion)}
 .opt-name{font-weight:600; font-size:.875rem; line-height:1.25}
-.opt-note{font-size:.875rem; line-height:1.43; color:var(--fg2)}
 .facts{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
 .facts span{
   font-size:.75rem; font-weight:600; letter-spacing:-.005em; line-height:1;
@@ -330,9 +343,9 @@ ol,ul{margin:0; padding:0; list-style:none}
   line-height:1.15; letter-spacing:-.018em; color:var(--c);
 }
 .efm dd{margin:4px 0 0; color:var(--fg2); font-size:.875rem; line-height:1.4; max-width:30ch; text-wrap:balance}
-.t-e{--c:#ff9a6b}
-.t-f{--c:#b9ec4f}
-.t-m{--c:#c77dff}
+.t-e{--c:#ff4a1c}
+.t-f{--c:#a8f000}
+.t-c{--c:#b83dff}
 .recipe .eyebrow{font-size:1.0625rem}
 .recipe .lede{font-size:clamp(1rem,1.5vw,1.1875rem)}
 .eight-title{
@@ -341,7 +354,7 @@ ol,ul{margin:0; padding:0; list-style:none}
 }
 .eight{
   font-size:clamp(6rem,14vw,9rem); line-height:.84; letter-spacing:-.05em; padding-right:.03em;
-  background:linear-gradient(135deg,#ffc86b 5%,#ff6b5e 35%,#ff5ec4 65%,#b24dff 95%);
+  background:linear-gradient(135deg,#ff8a00 5%,#ff4a1c 35%,#ff2e93 65%,#b83dff 95%);
   -webkit-background-clip:text; background-clip:text; color:transparent;
 }
 .key-note{display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 24px; font-size:.875rem; color:var(--fg2); margin-bottom:14px}
@@ -397,12 +410,14 @@ ol,ul{margin:0; padding:0; list-style:none}
 .vision-band{padding-top:0}
 .stack{display:grid; gap:clamp(12px,1.6vw,20px)}
 .vision-head{padding-block:var(--block) var(--head)}
-.vision{
-  display:grid; gap:2px; margin-top:6px;
-  font-family:var(--display); font-weight:600; color:var(--fg2);
+.vision-sub{
+  font-family:var(--display); font-weight:600; color:var(--fg);
   font-size:clamp(1.3125rem,2.6vw,1.75rem); line-height:1.2; letter-spacing:-.016em;
 }
-.vision .vision-last{color:var(--fg)}
+.vision{
+  margin-top:6px; max-width:36em; color:var(--fg2); text-wrap:pretty;
+  font-size:clamp(1.0625rem,1.6vw,1.3125rem); line-height:1.45; letter-spacing:-.014em;
+}
 .duo{display:grid; gap:clamp(12px,1.6vw,20px); grid-template-columns:1fr 1fr}
 
 /* ---------- data sheets ---------- */
@@ -508,7 +523,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
   padding-block:clamp(36px,6vw,72px); margin-bottom:20px; border-bottom:1px solid var(--rule);
 }
 .foot-join h2{font-size:clamp(1.75rem,4vw,2.75rem); line-height:1.08; letter-spacing:-.024em; color:var(--fg)}
-.foot-join p{font-size:1.0625rem; line-height:1.45; letter-spacing:-.016em; max-width:34ch}
+.foot-join p{font-size:1.0625rem; line-height:1.45; letter-spacing:-.016em; max-width:34ch; text-wrap:balance}
 .foot-join .btn{margin-top:8px}
 .foot-notes{padding-bottom:16px; border-bottom:1px solid var(--rule)}
 .foot-top{display:flex; flex-wrap:wrap; gap:16px 30px; align-items:center; justify-content:space-between; padding-block:20px}
@@ -591,8 +606,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
     <img class="hero-img" src="hero-runner.webp" alt="A runner cresting a green ridge under tall clouds" width="2398" height="1640" fetchpriority="high">
     <div class="hero-top">
       <div class="wrap">
-        <h1>Make it happen.</h1>
-        <p class="hero-sub">Energy drink for the desk.</p>
+        <h1>Make it happen</h1>
+        <p class="hero-sub">Energy drink for the mind</p>
       </div>
     </div>
     <div class="hero-bottom">
@@ -606,11 +621,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
   <!-- HIGHLIGHTS -->
   <section class="band" id="highlights">
     <div class="wrap">
-      <h2 class="statement">Built for the hours that actually matter. <span>Revision, deep work, the second half of a long day.</span></h2>
+      <h2 class="statement">Built for the hours that actually matter <span>Revision, deep work, the second half of a long day</span></h2>
       <div class="bento">
-        <div class="stat"><b>8</b><strong>Actives</strong><span>Energy, focus, mind.</span></div>
-        <div class="stat"><b>250 ml</b><strong>Low sugar</strong><span>One slim can.</span></div>
-        <div class="stat"><b>1,99 €</b><strong>Per can</strong><span>Coming soon.</span></div>
+        <div class="stat"><b>8</b><strong>Actives</strong><span>Energy, focus, clarity</span></div>
+        <div class="stat"><b>250 ml</b><strong>Zero sugar</strong><span>One slim can</span></div>
+        <div class="stat"><b>1,99 €</b><strong>Per can</strong><span>Coming soon</span></div>
       </div>
     </div>
   </section>
@@ -620,20 +635,24 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
     <div class="wrap">
       <div class="sec-head center">
         <p class="eyebrow">The product</p>
-        <h2 class="h2">Pick your flavour.</h2>
+        <h2 class="h2">Pick your flavour</h2>
+        <p class="lede">Select a can to see it up close</p>
       </div>
       <div class="lineup">
-        <a class="pick" href="#buy" data-pick="peach">
+        <a class="pick pick-peach" href="#buy" data-pick="peach">
           <span class="can"><img src="cans-peach-fresh.jpg" alt="Peach Hibiscus can" width="1536" height="1024" loading="lazy"></span>
           <span class="pick-name">Peach Hibiscus</span>
+          <span class="pick-go">Choose<svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1 6 6-6 6"/></svg></span>
         </a>
-        <a class="pick" href="#buy" data-pick="apple">
+        <a class="pick pick-apple" href="#buy" data-pick="apple">
           <span class="can"><img src="cans-apple-fresh.jpg" alt="Apple Elderflower can" width="1536" height="1024" loading="lazy"></span>
           <span class="pick-name">Apple Elderflower</span>
+          <span class="pick-go">Choose<svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1 6 6-6 6"/></svg></span>
         </a>
-        <a class="pick" href="#buy" data-pick="passion">
+        <a class="pick pick-passion" href="#buy" data-pick="passion">
           <span class="can"><img src="cans-passion-fresh.jpg" alt="Passion-fruit Ylang-Ylang can" width="1536" height="1024" loading="lazy"></span>
           <span class="pick-name">Passion-fruit Ylang-Ylang</span>
+          <span class="pick-go">Choose<svg viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1 1 6 6-6 6"/></svg></span>
         </a>
       </div>
       <div class="cta-row">
@@ -648,14 +667,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">The recipe</p>
-        <h2 class="eight-title"><span class="eight">8</span> <span>Actives.</span></h2>
-        <p class="lede">The perfect mix to unlock the factors of productivity.</p>
+        <h2 class="eight-title"><span class="eight">8</span> <span>Actives</span></h2>
+        <p class="lede">The perfect mix to unlock your productivity</p>
       </div>
 
       <dl class="efm">
-        <div class="t-e"><dt>Energy.</dt><dd>The ability to stay present in the moment.</dd></div>
-        <div class="t-f"><dt>Focus.</dt><dd>The ability to hold your attention on a task.</dd></div>
-        <div class="t-m"><dt>Mind.</dt><dd>The ability to use optimal brain power.</dd></div>
+        <div class="t-e"><dt>Energy</dt><dd>The ability to stay present in the moment</dd></div>
+        <div class="t-f"><dt>Focus</dt><dd>The ability to hold your attention on a task</dd></div>
+        <div class="t-c"><dt>Clarity</dt><dd>The ability to use optimal brain power</dd></div>
       </dl>
 
       <p class="key-note"><span>Per 250 ml</span><span>A filled dot shows what each active supports.</span></p>
@@ -665,10 +684,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
           <span class="ing-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 2.4 6 13.6h4.6L9.9 21.6 18 10.2h-4.7z"/></svg></span>
           <div class="ing-main">
             <h3 class="ing-name">Natural caffeine</h3>
-            <p class="ing-line">From guarana, standardised to 22% caffeine.</p>
+            <p class="ing-line">From guarana, standardised to 22% caffeine</p>
           </div>
           <span class="ing-dose">140<i>mg</i></span>
-          <span class="ing-tags"><b class="t-e on" title="Energy">Energy</b><b class="t-f on" title="Focus">Focus</b><b class="t-m on" title="Mind">Mind</b></span>
+          <span class="ing-tags"><b class="t-e on" title="Energy">Energy</b><b class="t-f on" title="Focus">Focus</b><b class="t-c on" title="Clarity">Clarity</b></span>
           <span class="ing-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2.5v11M2.5 8h11"/></svg></span>
         </li>
         <li class="ing" data-ing="taurine" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Taurine, 1000 mg. Open the data sheet.">
@@ -676,10 +695,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
           <span class="ing-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.6" cy="8.2" r="2.3"/><circle cx="12" cy="13.2" r="2.3"/><circle cx="18.4" cy="7.4" r="2.3"/><path d="M7.4 9.6 10.2 11.8M13.9 11.8 16.6 9"/></svg></span>
           <div class="ing-main">
             <h3 class="ing-name">Taurine</h3>
-            <p class="ing-line">An amino acid that supports nerve signalling.</p>
+            <p class="ing-line">An amino acid that supports nerve signalling</p>
           </div>
           <span class="ing-dose">1000<i>mg</i></span>
-          <span class="ing-tags"><b class="t-e on" title="Energy">Energy</b><b class="t-f">Focus</b><b class="t-m on" title="Mind">Mind</b></span>
+          <span class="ing-tags"><b class="t-e on" title="Energy">Energy</b><b class="t-f">Focus</b><b class="t-c on" title="Clarity">Clarity</b></span>
           <span class="ing-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2.5v11M2.5 8h11"/></svg></span>
         </li>
         <li class="ing" data-ing="theanine" tabindex="0" role="button" aria-haspopup="dialog" aria-label="L-theanine, 250 mg. Open the data sheet.">
@@ -687,10 +706,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
           <span class="ing-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 3.6c0 9-5.6 14.2-11.2 14.2a5.6 5.6 0 0 1 0-11.2c5.6 0 11.2-1 11.2-3z"/><path d="M3.6 21c3.2-6.4 7.4-9.6 12.6-11.6"/></svg></span>
           <div class="ing-main">
             <h3 class="ing-name">L-theanine</h3>
-            <p class="ing-line">From green tea extract, 60% L-theanine. Softens the lift.</p>
+            <p class="ing-line">From green tea extract, 60% L-theanine, to soften the lift</p>
           </div>
           <span class="ing-dose">250<i>mg</i></span>
-          <span class="ing-tags"><b class="t-e">Energy</b><b class="t-f on" title="Focus">Focus</b><b class="t-m on" title="Mind">Mind</b></span>
+          <span class="ing-tags"><b class="t-e">Energy</b><b class="t-f on" title="Focus">Focus</b><b class="t-c on" title="Clarity">Clarity</b></span>
           <span class="ing-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2.5v11M2.5 8h11"/></svg></span>
         </li>
         <li class="ing" data-ing="tyrosine" tabindex="0" role="button" aria-haspopup="dialog" aria-label="L-tyrosine, 440 mg. Open the data sheet.">
@@ -698,10 +717,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
           <span class="ing-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 9.2 13 11.7v5.1l-4.4 2.5-4.4-2.5v-5.1z"/><path d="M13 11.7l3.4-2V5.6M16.4 9.7l3.6 2"/><circle cx="16.4" cy="3.9" r="1.7"/></svg></span>
           <div class="ing-main">
             <h3 class="ing-name">L-tyrosine</h3>
-            <p class="ing-line">A free-form amino acid, also found in cheese, eggs and soy.</p>
+            <p class="ing-line">A free-form amino acid, also found in cheese, eggs and soy</p>
           </div>
           <span class="ing-dose">440<i>mg</i></span>
-          <span class="ing-tags"><b class="t-e">Energy</b><b class="t-f on" title="Focus">Focus</b><b class="t-m on" title="Mind">Mind</b></span>
+          <span class="ing-tags"><b class="t-e">Energy</b><b class="t-f on" title="Focus">Focus</b><b class="t-c on" title="Clarity">Clarity</b></span>
           <span class="ing-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2.5v11M2.5 8h11"/></svg></span>
         </li>
         <li class="ing" data-ing="vitamins" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Vitamin Blend (B+C+D), 614 mg. Open the data sheet.">
@@ -709,32 +728,32 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
           <span class="ing-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 20.1 7.3v9.4L12 21.4 3.9 16.7V7.3z"/><circle cx="12" cy="12" r="2.7"/></svg></span>
           <div class="ing-main">
             <h3 class="ing-name">Vitamin Blend (B+C+D)</h3>
-            <p class="ing-line">All eight B vitamins, C and D3. Turns what you ate into energy.</p>
+            <p class="ing-line">All eight B vitamins, C and D3, to turn what you ate into energy</p>
           </div>
           <span class="ing-dose">614<i>mg</i></span>
-          <span class="ing-tags"><b class="t-e on" title="Energy">Energy</b><b class="t-f on" title="Focus">Focus</b><b class="t-m on" title="Mind">Mind</b></span>
-          <span class="ing-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2.5v11M2.5 8h11"/></svg></span>
-        </li>
-        <li class="ing" data-ing="ginseng" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Panax ginseng, 200 mg. Open the data sheet.">
-          <span class="ing-no">6</span>
-          <span class="ing-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.4V8.6"/><path d="M12 8.6c0-3.3 2.5-5.6 5.6-5.6 0 3.3-2.5 5.6-5.6 5.6z"/><path d="M12 13.2c0-2.7-2.1-4.6-4.6-4.6 0 2.7 2.1 4.6 4.6 4.6z"/></svg></span>
-          <div class="ing-main">
-            <h3 class="ing-name">Panax ginseng</h3>
-            <p class="ing-line">4% ginsenosides, for when the effort drags.</p>
-          </div>
-          <span class="ing-dose">200<i>mg</i></span>
-          <span class="ing-tags"><b class="t-e on" title="Energy">Energy</b><b class="t-f">Focus</b><b class="t-m on" title="Mind">Mind</b></span>
+          <span class="ing-tags"><b class="t-e on" title="Energy">Energy</b><b class="t-f on" title="Focus">Focus</b><b class="t-c on" title="Clarity">Clarity</b></span>
           <span class="ing-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2.5v11M2.5 8h11"/></svg></span>
         </li>
         <li class="ing" data-ing="magnesium" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Magnesium, 250 mg. Open the data sheet.">
-          <span class="ing-no">7</span>
+          <span class="ing-no">6</span>
           <span class="ing-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8c3.9 4.2 6 7.6 6 10.4a6 6 0 0 1-12 0c0-2.8 2.1-6.2 6-10.4z"/><path d="M12 10.6v5M9.5 13.1h5"/></svg></span>
           <div class="ing-main">
             <h3 class="ing-name">Magnesium</h3>
-            <p class="ing-line">As citrate. Steadies the nervous system under pressure.</p>
+            <p class="ing-line">As citrate, to steady the nervous system under pressure</p>
           </div>
           <span class="ing-dose">250<i>mg</i></span>
-          <span class="ing-tags"><b class="t-e on" title="Energy">Energy</b><b class="t-f on" title="Focus">Focus</b><b class="t-m on" title="Mind">Mind</b></span>
+          <span class="ing-tags"><b class="t-e on" title="Energy">Energy</b><b class="t-f on" title="Focus">Focus</b><b class="t-c on" title="Clarity">Clarity</b></span>
+          <span class="ing-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2.5v11M2.5 8h11"/></svg></span>
+        </li>
+        <li class="ing" data-ing="ginseng" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Panax ginseng, 200 mg. Open the data sheet.">
+          <span class="ing-no">7</span>
+          <span class="ing-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.4V8.6"/><path d="M12 8.6c0-3.3 2.5-5.6 5.6-5.6 0 3.3-2.5 5.6-5.6 5.6z"/><path d="M12 13.2c0-2.7-2.1-4.6-4.6-4.6 0 2.7 2.1 4.6 4.6 4.6z"/></svg></span>
+          <div class="ing-main">
+            <h3 class="ing-name">Panax ginseng</h3>
+            <p class="ing-line">4% ginsenosides, for when the effort drags</p>
+          </div>
+          <span class="ing-dose">200<i>mg</i></span>
+          <span class="ing-tags"><b class="t-e on" title="Energy">Energy</b><b class="t-f">Focus</b><b class="t-c on" title="Clarity">Clarity</b></span>
           <span class="ing-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2.5v11M2.5 8h11"/></svg></span>
         </li>
         <li class="ing" data-ing="lionsmane" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Lion's Mane, 150 mg. Open the data sheet.">
@@ -742,10 +761,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
           <span class="ing-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 10.6a7.2 7.2 0 0 1 14.4 0c0 1.1-.8 1.8-1.9 1.8H6.7c-1.1 0-1.9-.7-1.9-1.8z"/><path d="M7.6 12.4v3.4M10.5 12.4v5.6M13.5 12.4v5.6M16.4 12.4v3.4"/></svg></span>
           <div class="ing-main">
             <h3 class="ing-name">Lion's Mane</h3>
-            <p class="ing-line">The smart mushroom. Clears mental clutter so you think faster, with no extra buzz.</p>
+            <p class="ing-line">The smart mushroom, a 20:1 extract of the fruiting body</p>
           </div>
           <span class="ing-dose">150<i>mg</i></span>
-          <span class="ing-tags"><b class="t-e">Energy</b><b class="t-f on" title="Focus">Focus</b><b class="t-m on" title="Mind">Mind</b></span>
+          <span class="ing-tags"><b class="t-e">Energy</b><b class="t-f on" title="Focus">Focus</b><b class="t-c on" title="Clarity">Clarity</b></span>
           <span class="ing-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 2.5v11M2.5 8h11"/></svg></span>
         </li>
       </ol>
@@ -753,7 +772,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
 
       <div class="rec-close">
         <p class="big">Caffeine alone spikes, then drops. Natural caffeine holds.</p>
-        <p class="rec-note">The other seven earn their place the same way the can earns its look. Nothing is on there that isn't doing something. L-theanine softens the lift, the vitamins and magnesium stop it thinning out, lion's mane keeps the thinking clear, and ginseng is in for the third hour rather than the first twenty minutes.</p>
+        <p class="rec-note">The other seven are picked for the job. Taurine and L-theanine are amino acids studied alongside caffeine. L-tyrosine is what your body makes dopamine from. B vitamins and magnesium contribute to reducing tiredness and fatigue. Panax ginseng and lion's mane round it off.</p>
       </div>
 
       <p class="rec-foot">High caffeine content. Not recommended for children or for pregnant or breastfeeding women. Concentr8 is a food, not a medicine, and the recipe itself stays protected.</p>
@@ -769,12 +788,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
       </div>
 
       <div class="sec-head vision-head" style="margin-bottom:0">
-        <p class="eyebrow">The vision</p>
-        <h2 class="h2">For people who stay with it</h2>
-        <div class="vision">
-          <p>Eight actives, one goal.</p>
-          <p class="vision-last">Drink it, make it happen.</p>
-        </div>
+        <h2 class="h2">The vision</h2>
+        <p class="vision-sub">The perfect tool</p>
+        <p class="vision">Students and workers reach for energy drinks that taste great but were never built for work. Or they juggle a pile of supplements trying to get the focus they need. So we built the tool they've actually been looking for. The power of supplements with the taste of an energy drink. All in one can.</p>
       </div>
 
       <div class="stack">
@@ -799,7 +815,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
 
       <div class="contact-grid">
         <div class="contact-aside">
-          <p class="lede">Stockists, campus partnerships, press, or a question about the formula. Write to the team and someone picks it up.</p>
+          <p class="lede">Stockists, partnerships, press, or a question about the formula? Drop us a message.</p>
           <div>
             <p class="mail-label">Email</p>
             <div class="mailrow">
@@ -807,7 +823,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
               <button class="btn ghost" type="button" id="copyAddr">Copy address</button>
             </div>
           </div>
-          <p class="status" id="asideStatus">Or use the form and we'll pick it up from there.</p>
+          <p class="status" id="asideStatus" role="status" hidden></p>
         </div>
 
         <form id="contactForm" novalidate>
@@ -827,10 +843,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
             <select id="cTopic" name="topic">
               <option>General question</option>
               <option>Stocking Concentr8</option>
-              <option>Campus or event partnership</option>
+              <option>Partnership</option>
               <option>Press and media</option>
               <option>About the formula</option>
-              <option>Join the project</option>
             </select>
           </div>
           <div class="field">
@@ -872,7 +887,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
       <div class="store-head">
         <p class="badge">Coming soon</p>
         <h1 class="vh">Buy</h1>
-        <p class="lede">Energy drink for the desk.</p>
+        <p class="lede">Energy drink for the mind</p>
         <p class="price">1,99 € per can</p>
       </div>
 
@@ -887,35 +902,31 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
 
         <div class="store-config">
           <fieldset class="opts">
-            <legend class="opts-title">Flavour. <span>Which one is yours?</span></legend>
+            <legend class="opts-title">Flavour <span>Which one is yours?</span></legend>
             <div class="opt-row">
               <label class="opt">
                 <input type="radio" name="flavour" id="fPeach" value="peach" checked>
                 <span class="opt-body">
-                  <span class="sw sw-peach" aria-hidden="true"></span>
                   <span class="opt-name">Peach<br>Hibiscus</span>
                 </span>
               </label>
               <label class="opt">
                 <input type="radio" name="flavour" id="fApple" value="apple">
                 <span class="opt-body">
-                  <span class="sw sw-apple" aria-hidden="true"></span>
                   <span class="opt-name">Apple<br>Elderflower</span>
                 </span>
               </label>
               <label class="opt">
                 <input type="radio" name="flavour" id="fPassion" value="passion">
                 <span class="opt-body">
-                  <span class="sw sw-passion" aria-hidden="true"></span>
                   <span class="opt-name">Passion-fruit<br>Ylang-Ylang</span>
                 </span>
               </label>
             </div>
-            <p class="opt-note" id="flavourNote">Peach Hibiscus, a sweet combo with low sugar.</p>
           </fieldset>
 
           <div class="step">
-            <h2 class="opts-title" id="qtyLabel">Quantity. <span>How many cans?</span></h2>
+            <h2 class="opts-title" id="qtyLabel">Quantity <span>How many cans?</span></h2>
             <div class="stepper" role="group" aria-labelledby="qtyLabel">
               <button type="button" id="qtyMinus" aria-label="One can fewer"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 7h10"/></svg></button>
               <output id="qty" aria-live="polite">1</output>
@@ -932,7 +943,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
               <div><dt>Price</dt><dd>1,99 € per can</dd></div>
               <div class="sum-total"><dt>Total</dt><dd id="sumTotal">1,99 €</dd></div>
             </dl>
-            <button class="btn buy-btn" type="button" id="buyBtn" aria-expanded="false" aria-controls="notify">Coming soon</button>
+            <button class="btn buy-btn" type="button" id="buyBtn">Notify me</button>
             <form class="notify" id="notify" novalidate hidden>
               <p class="notify-lead">Leave your email and we'll tell you when Concentr8 goes on sale.</p>
               <div class="notify-row">
@@ -957,16 +968,16 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
       </div>
 
       <div class="incan">
-        <h2 class="h3">In every can.</h2>
-        <p class="facts"><span>250 ml</span><span>8 actives</span><span>Low sugar</span><span>140 mg natural caffeine</span></p>
+        <h2 class="h3">In every can</h2>
+        <p class="facts"><span>250 ml</span><span>8 actives</span><span>Zero sugar</span><span>140 mg natural caffeine</span></p>
         <dl class="incan-list">
           <div><dt>Natural caffeine</dt><dd>140 mg</dd></div>
           <div><dt>Taurine</dt><dd>1000 mg</dd></div>
           <div><dt>L-theanine</dt><dd>250 mg</dd></div>
           <div><dt>L-tyrosine</dt><dd>440 mg</dd></div>
           <div><dt>Vitamin Blend (B+C+D)</dt><dd>614 mg</dd></div>
-          <div><dt>Panax ginseng</dt><dd>200 mg</dd></div>
           <div><dt>Magnesium</dt><dd>250 mg</dd></div>
+          <div><dt>Panax ginseng</dt><dd>200 mg</dd></div>
           <div><dt>Lion's Mane</dt><dd>150 mg</dd></div>
         </dl>
         <p class="incan-note">High caffeine content. Not recommended for children or for pregnant or breastfeeding women. Concentr8 is a food, not a medicine.</p>
@@ -989,13 +1000,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
     <div class="foot-join">
       <h2>Want to be part of it?</h2>
       <p>Tell us who you are and how you'd like to take part.</p>
-      <a class="btn" href="#contact" id="joinBtn">Join the project</a>
+      <a class="btn" href="#contact" id="contactBtn">Contact us</a>
     </div>
     <p class="foot-notes">High caffeine content. Not for children or pregnant women.</p>
     <div class="foot-top">
       <div class="foot-brand">
         <span class="wd" role="img" aria-label="Concentr8"></span>
-        <span class="foot-line">Make it happen.</span>
+        <span class="foot-line">Make it happen</span>
       </div>
       <nav class="foot-nav" aria-label="Footer">
         <a href="#products">Flavours</a>
@@ -1007,7 +1018,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
     </div>
     <div class="foot-bottom">
       <span>© 2026 Concentr8</span>
-      <span>Energy drink for the desk · 250 ml · Low sugar</span>
+      <span>Energy drink for the mind · 250 ml · Zero sugar</span>
     </div>
   </div>
 </footer>
@@ -1020,16 +1031,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
   var radios = document.querySelectorAll('input[name="flavour"]');
   var sumFlavour = document.getElementById("sumFlavour");
   var names = { peach: "Peach Hibiscus", apple: "Apple Elderflower", passion: "Passion-fruit Ylang-Ylang" };
-
-  var notes = {
-    peach: "Peach Hibiscus, a sweet combo with low sugar.",
-    apple: "Apple Elderflower, for a fresh sip of nature.",
-    passion: "Passion-Fruit Ylang-Ylang, the tropical note of the day."
-  };
-  var flavourNote = document.getElementById("flavourNote");
   function show(f){
     viewer.setAttribute("data-f", f); sumFlavour.textContent = names[f] || "";
-    flavourNote.textContent = notes[f] || "";
   }
   for(var i = 0; i < radios.length; i++){
     radios[i].addEventListener("change", function(){ if(this.checked) show(this.value); });
@@ -1057,7 +1060,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
   document.getElementById("qtyMinus").addEventListener("click", function(){ setQty(qty - 1); });
   document.getElementById("qtyPlus").addEventListener("click", function(){ setQty(qty + 1); });
 
-  // "Coming soon" opens a stay-updated form. It posts to the same form endpoint
+  // "Notify me" swaps itself for an email form. It posts to the same form endpoint
   // as the contact section, and only says "on the list" when that request succeeds.
   var NOTIFY_ENDPOINT = "https://formspree.io/f/myeeobnr";
   var buyBtn = document.getElementById("buyBtn"), notify = document.getElementById("notify");
@@ -1065,9 +1068,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
   var notifyErr = document.getElementById("notifyErr");
   var notifyDone = document.getElementById("notifyDone"), notifyFail = document.getElementById("notifyFail");
   buyBtn.addEventListener("click", function(){
-    if(!notifyDone.hidden) return;
+    buyBtn.hidden = true;
     notify.hidden = false;
-    buyBtn.setAttribute("aria-expanded", "true");
     nEmail.focus();
   });
   notify.addEventListener("submit", function(e){
@@ -1214,7 +1216,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
     }).then(function(r){
       if(!r.ok) throw new Error("rejected");
       form.reset();
-      hint();
       if(fields)  fields.hidden  = true;
       if(actions) actions.hidden = true;
       sentBox.hidden = false;
@@ -1228,24 +1229,16 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
     });
   });
 
-  // "Join the project" uses the same form: it preselects the subject and brings
-  // the form back if a message was already sent in this visit.
-  var topicSel = document.getElementById("cTopic"), msgBox = document.getElementById("cMsg");
-  var JOIN = "Join the project", MSG_HINT = msgBox.getAttribute("placeholder");
-  function hint(){
-    msgBox.setAttribute("placeholder", topicSel.value === JOIN ? "Tell us who you are and how you'd like to take part." : MSG_HINT);
-  }
-  topicSel.addEventListener("change", hint);
-  var joinBtn = document.getElementById("joinBtn");
-  if(joinBtn){
-    joinBtn.addEventListener("click", function(){
+  // "Contact us" in the footer leads to this form, and brings it back if a
+  // message was already sent in this visit.
+  var contactBtn = document.getElementById("contactBtn");
+  if(contactBtn){
+    contactBtn.addEventListener("click", function(){
       if(fields)  fields.hidden  = false;
       if(actions) actions.hidden = false;
       sentBox.hidden = true;
       sendBtn.disabled = false;
       sendBtn.textContent = "Send message";
-      topicSel.value = JOIN;
-      hint();
       // The link's own #contact jump does the navigation (and leaves the product
       // page if needed); this makes sure the form ends up in view either way.
       setTimeout(function(){
@@ -1268,7 +1261,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
 <script>
 (function(){
   // Data sheets: click an active in the recipe to open its research summary.
-  var data = {"order": ["caffeine", "taurine", "theanine", "tyrosine", "vitamins", "ginseng", "magnesium", "lionsmane"], "sheets": {"caffeine": {"name": "Natural caffeine", "sci": "1,3,7-trimethylxanthine, from Paullinia cupana (guarana) seed", "dose": "140 mg", "grade": "Strong", "spec": [["Class", "Methylxanthine, adenosine receptor antagonist"], ["Form", "Guarana seed extract standardised to 22% caffeine (about 636 mg of extract)"], ["Onset", "15 to 45 min, peak plasma level at about 30 to 60 min"], ["Half-life", "About 3 to 5 h in healthy adults (wide individual range)"], ["Acts on", "Energy · Focus · Mind"]], "summary": "The best documented cognitive active in the can. Caffeine raises alertness and sustained attention, most clearly when the task is long or the person is tired.", "mech": ["Blocks adenosine A1 and A2A receptors, removing the brake that adenosine builds up over waking hours.", "Indirectly increases dopaminergic, noradrenergic and cholinergic signalling in the cortex and striatum.", "Effects are measured on vigilance, reaction time and perceived fatigue rather than on reasoning itself."], "evid": [["Haskell et al., 2008 [1]", "Randomised, double-blind, placebo-controlled crossover", "150 mg, alone and with 250 mg L-theanine", "Caffeine improved attention accuracy and alertness ratings and reduced tiredness."]], "why": "140 mg sits between the 75 mg threshold for the alertness effect recognised by EFSA [2] and the 200 mg single-dose ceiling it assessed [3], and close to the 150 mg used in the trial above.", "safety": "High caffeine content (56 mg per 100 ml). Not recommended for children or for pregnant or breastfeeding women. Doses of 100 mg or more close to bedtime can delay sleep. Count other sources toward the 400 mg daily reference.", "refs": ["Haskell CF, Kennedy DO, Milne AL, Wesnes KA, Scholey AB. The effects of L-theanine, caffeine and their combination on cognition and mood. Biol Psychol 2008;77(2):113-122.", "EFSA NDA Panel. Scientific Opinion on the substantiation of health claims related to caffeine and increased alertness and attention. EFSA Journal 2011;9(4):2054.", "EFSA NDA Panel. Scientific Opinion on the safety of caffeine. EFSA Journal 2015;13(5):4102."]}, "taurine": {"name": "Taurine", "sci": "2-aminoethanesulfonic acid", "dose": "1000 mg", "grade": "Limited", "spec": [["Class", "Sulfur-containing amino acid, inhibitory neuromodulator"], ["Form", "Synthetic taurine, at least 98.5% pure"], ["Onset", "Plasma peak at about 1 to 2.5 h"], ["Role in the brain", "One of the most abundant free amino acids in neural tissue"], ["Acts on", "Energy · Mind"]], "summary": "Taurine is paired with caffeine. In a controlled study the combination kept attention and reaction time steady through a demanding session and improved wellbeing ratings.", "mech": ["Agonist at GABA-A and glycine receptors, which gives it a mild inhibitory, steadying action.", "Regulates cell volume and intracellular calcium, two processes neurons depend on during sustained firing.", "Studied in combination with caffeine, where it accompanies the stimulant effect."], "evid": [["Seidl et al., 2000 [1]", "Double-blind, placebo-controlled, n = 10", "1000 mg with 80 mg caffeine and 600 mg glucuronolactone", "Attention markers (P300 latency) and motor reaction time held steady with the active capsule while they worsened with placebo, and wellbeing ratings were better."]], "why": "1000 mg is the dose used in the study above and the level reviewed by EFSA for 250 ml drinks [2].", "safety": "EFSA reports a no-observed-adverse-effect level of 1000 mg per kg of body weight per day in animal studies, far above this dose.", "refs": ["Seidl R, Peyrl A, Nicham R, Hauser E. A taurine and caffeine-containing drink stimulates cognitive performance and well-being. Amino Acids 2000;19(3-4):635-642.", "EFSA ANS Panel. The use of taurine and D-glucurono-γ-lactone as constituents of the so-called \"energy\" drinks. EFSA Journal 2009;7(2):935."]}, "theanine": {"name": "L-theanine", "sci": "γ-glutamylethylamide, from Camellia sinensis (green tea) leaf", "dose": "250 mg", "grade": "Moderate", "spec": [["Class", "Non-protein amino acid, glutamate analogue"], ["Form", "Green tea extract standardised to 60% L-theanine (about 417 mg of extract)"], ["Onset", "Crosses the blood-brain barrier within about 30 min"], ["EEG signature", "Increased alpha-band activity from 50 mg upward"], ["Acts on", "Focus · Mind"]], "summary": "L-theanine works with caffeine. Together they improved attention accuracy and speed while lowering the mental fatigue that caffeine alone can leave.", "mech": ["Structural analogue of glutamate: binds glutamate receptors and transporters with low affinity, damping excitatory signalling.", "Increases alpha-band oscillations on EEG, a marker of relaxed, attentive wakefulness.", "With caffeine, the combination improves the allocation of attention more than either compound alone."], "evid": [["Haskell et al., 2008 [1]", "Randomised, double-blind, placebo-controlled crossover", "250 mg + 150 mg caffeine", "Better rapid visual information processing accuracy, faster simple reaction time and working-memory responses, and lower mental fatigue."]], "why": "The trial above paired 250 mg of L-theanine with 150 mg of caffeine. We use the same 250 mg alongside 140 mg.", "safety": "Well tolerated in the trial cited.", "refs": ["Haskell CF, Kennedy DO, Milne AL, Wesnes KA, Scholey AB. The effects of L-theanine, caffeine and their combination on cognition and mood. Biol Psychol 2008;77(2):113-122."]}, "tyrosine": {"name": "L-tyrosine", "sci": "(2S)-2-amino-3-(4-hydroxyphenyl)propanoic acid", "dose": "440 mg", "grade": "Limited", "spec": [["Class", "Aromatic amino acid, precursor of the catecholamines"], ["Form", "Free-form L-tyrosine"], ["Onset", "Trial effects measured from 60 min after a single dose"], ["In the diet", "Found in protein-rich foods such as cheese, eggs, meat and soy"], ["Acts on", "Focus · Mind"]], "summary": "L-tyrosine is the amino acid from which the body makes dopamine and noradrenaline. In a small controlled trial, a single dose of 2 g, well above the amount in this can, improved working memory on the harder version of a task and made no difference to accuracy on the easier one.", "mech": ["Tyrosine hydroxylase converts L-tyrosine to L-DOPA, the first step in the synthesis of dopamine and noradrenaline.", "That step is tightly regulated, so extra tyrosine is thought to matter mainly when neurons are firing hard and using up their catecholamines.", "This fits a review of 15 studies: working-memory benefits appear mainly under demanding conditions, such as extreme weather or a heavy cognitive load [2]."], "evid": [["Colzato et al., 2013 [1]", "Randomised, double-blind, placebo-controlled crossover, n = 22 women, mean age 20", "2 g in 400 ml of orange juice, single dose", "Better accuracy on the demanding 2-back working-memory task (91.4% against 86.5% with placebo), no difference in accuracy on the easier 1-back task."]], "why": "440 mg is a formulation choice, not a trial dose. It is a little under a quarter of the 2 g used in the trial above, whose result should not be read across to one can.", "safety": "No adverse effects were reported in the trial cited. People taking monoamine oxidase inhibitors, levodopa or thyroid medication, or who have an overactive thyroid, should ask their doctor first.", "refs": ["Colzato LS, Jongkees BJ, Sellaro R, Hommel B. Working memory reloaded: tyrosine repletes updating in the N-back task. Front Behav Neurosci 2013;7:200.", "Hase A, Jung SE, aan het Rot M. Behavioral and cognitive effects of tyrosine intake in healthy human adults. Pharmacol Biochem Behav 2015;133:1-6."]}, "vitamins": {"name": "Vitamin Blend (B+C+D)", "sci": "Eight B vitamins, L-ascorbic acid, cholecalciferol", "dose": "614 mg", "grade": "Moderate", "spec": [["Composition per can", "B1 15 mg · B2 15 mg · B3 50 mg · B5 23 mg · B6 10 mg · B7 150 µg · B9 400 µg · B12 10 µg · C 500 mg · D3 5 µg"], ["Class", "Water-soluble coenzymes and antioxidant, plus one fat-soluble secosteroid"], ["Time course", "Trial effects measured after 33 days of daily intake"], ["Acts on", "Energy · Focus · Mind"]], "summary": "B vitamins are the coenzymes of energy metabolism and neurotransmitter synthesis, and vitamin C is the brain's most concentrated antioxidant. Benefits build with daily intake.", "mech": ["B1, B2, B3 and B5 are coenzymes in the conversion of glucose to ATP, the brain's main fuel pathway.", "B6, folate and B12 drive one-carbon metabolism and the synthesis of serotonin, dopamine and noradrenaline.", "Vitamin C is a cofactor for dopamine β-hydroxylase, which converts dopamine to noradrenaline, and protects neurons from oxidative stress.", "Vitamin D acts through receptors expressed across the brain. Its acute effect on cognition is not established: it is included at the daily reference intake."], "evid": [["Kennedy et al., 2010 [1]", "Randomised, double-blind, placebo-controlled, parallel groups, n = 215 men aged 30 to 55, 33 days", "High-dose B complex with 500 mg vitamin C and minerals", "Lower perceived stress, better general mental health and vigour, better serial subtraction performance and less mental tiredness during demanding tasks."]], "why": "The B and C amounts reproduce the formula tested in the trial above. Vitamin D3 is set at 5 µg, 100% of the EU reference intake.", "safety": "One can a day. Vitamin B6 at 10 mg is close to the tolerable upper intake level of 12 mg per day set by EFSA in 2023 [2]. Riboflavin can colour urine bright yellow, which is harmless.", "refs": ["Kennedy DO, Veasey R, Watson A, Dodd F, Jones E, Maggini S, Haskell CF. Effects of high-dose B vitamin complex with vitamin C and minerals on subjective mood and performance in healthy males. Psychopharmacology 2010;211(1):55-68.", "EFSA NDA Panel. Scientific opinion on the tolerable upper intake level for vitamin B6. EFSA Journal 2023;21(5):e08006."]}, "ginseng": {"name": "Panax ginseng", "sci": "Panax ginseng C.A. Meyer, root", "dose": "200 mg", "grade": "Moderate", "spec": [["Class", "Triterpene saponin botanical extract (ginsenosides)"], ["Form", "Root extract standardised to 4% ginsenosides, the G115 specification used in the trials"], ["Onset", "Effects measured from 60 min after a single dose"], ["Duration", "Sustained across at least 60 min of continuous testing"], ["Acts on", "Energy · Mind"]], "summary": "The active with the clearest single-dose evidence after caffeine. In healthy young adults, 200 mg improved mental arithmetic and reduced mental fatigue during sustained effort.", "mech": ["Ginsenosides Rb1 and Rg1 modulate cholinergic transmission and nitric oxide signalling in preclinical models.", "Single doses lowered blood glucose in the trials, and the authors link the cognitive effect to this gluco-regulatory action.", "The benefit appears during prolonged demand, which fits the last hours of a long session."], "evid": [["Reay et al., 2005 [1]", "Double-blind, placebo-controlled, balanced crossover, n = 30", "200 mg and 400 mg, single dose", "200 mg improved Serial Sevens performance and reduced mental fatigue across repeated testing. Both doses lowered blood glucose."]], "why": "200 mg of a 4% ginsenoside extract is the single dose that gave the clearest benefit in the trial above.", "safety": "Well tolerated in the trial cited. Ginseng lowers blood glucose slightly, which people on glucose-lowering medication should know.", "refs": ["Reay JL, Kennedy DO, Scholey AB. Single doses of Panax ginseng (G115) reduce blood glucose levels and improve cognitive performance during sustained mental activity. J Psychopharmacol 2005;19(4):357-365."]}, "magnesium": {"name": "Magnesium", "sci": "Magnesium citrate", "dose": "250 mg", "grade": "Moderate", "spec": [["Class", "Essential mineral, NMDA receptor modulator"], ["Form", "Magnesium citrate supplying 250 mg of elemental magnesium, 67% of the EU reference intake"], ["Time course", "Trial effects measured after 4 and 8 weeks of daily intake"], ["Acts on", "Energy · Focus · Mind"]], "summary": "Magnesium gates the NMDA receptor and takes part in every ATP-dependent reaction in the neuron. In a randomised trial, daily magnesium lowered perceived stress by more than 40% in eight weeks.", "mech": ["Blocks the NMDA receptor channel at rest, which limits excitatory overdrive under pressure.", "Cofactor for ATP: neurons cannot use their energy supply without it.", "Low magnesium status is associated with a stronger stress response, and stress in turn depletes magnesium."], "evid": [["Pouteau et al., 2018 [1]", "Randomised, single-blind, n = 264 stressed adults with low serum magnesium, 8 weeks", "300 mg per day", "Stress score (DASS-42) fell by 42% from baseline at week 8 with magnesium alone."]], "why": "The trial used 300 mg per day. We use 250 mg, the EU tolerable upper level for magnesium added to foods and supplements [2], the closest dose within that limit.", "safety": "One can a day. Above 250 mg per day of added magnesium, some people experience a mild laxative effect.", "refs": ["Pouteau E, Kabir-Ahmadi M, Noah L, Mazur A, Dye L, Hellhammer J, Pickering G, Dubray C. Superiority of magnesium and vitamin B6 over magnesium alone on severe stress in healthy adults with low magnesemia: a randomized, single-blind clinical trial. PLoS One 2018;13(12):e0208454.", "Scientific Committee on Food. Opinion on the tolerable upper intake level of magnesium. European Commission, 2001."]}, "lionsmane": {"name": "Lion's Mane", "sci": "Hericium erinaceus, fruiting body", "dose": "150 mg", "grade": "Preliminary", "spec": [["Class", "Medicinal mushroom extract (hericenones, β-glucans)"], ["Form", "20:1 fruiting-body concentrate: 150 mg corresponds to about 3 g of dried fruiting body"], ["Time course", "Effects reported from week 8 of daily intake"], ["Acts on", "Focus · Mind"]], "summary": "The only active here studied for its action on nerve growth. A controlled trial reports better cognitive scores with daily intake.", "mech": ["Hericenones from the fruiting body stimulate the synthesis of nerve growth factor (NGF) in cell and animal models.", "NGF supports the survival and maintenance of the cholinergic neurons involved in attention and memory.", "This mechanism has not yet been confirmed in humans."], "evid": [["Mori et al., 2009 [1]", "Randomised, double-blind, placebo-controlled, n = 30 adults aged 50 to 80 with mild cognitive impairment, 16 weeks", "3 g of fruiting-body powder per day", "Higher cognitive function scores than placebo at weeks 8, 12 and 16."]], "why": "150 mg of a 20:1 concentrate corresponds to the 3 g of fruiting body used in the trial above. Equivalence by extract ratio is nominal and depends on the supplier's assay.", "safety": "Well tolerated in the trial cited.", "refs": ["Mori K, Inatomi S, Ouchi K, Azumi Y, Tuchida T. Improving effects of the mushroom Yamabushitake (Hericium erinaceus) on mild cognitive impairment: a double-blind placebo-controlled clinical trial. Phytother Res 2009;23(3):367-372."]}}};
+  var data = {"order": ["caffeine", "taurine", "theanine", "tyrosine", "vitamins", "magnesium", "ginseng", "lionsmane"], "sheets": {"caffeine": {"name": "Natural caffeine", "sci": "1,3,7-trimethylxanthine, from Paullinia cupana (guarana) seed", "dose": "140 mg", "grade": "Strong", "spec": [["Class", "Natural stimulant"], ["Form", "Guarana seed extract, 22% caffeine"], ["Acts on", "Energy · Focus · Clarity"]], "summary": "The best documented active in the can. In studies, caffeine raises alertness and helps people hold their attention, most clearly when the task is long or they are tired.", "evid": [["Haskell et al., 2008 [1]", "Same people tested with and without it, without knowing which was which", "150 mg", "People were more accurate on an attention test, felt more alert and felt less tired."], ["EFSA expert review, 2011 [2]", "European food safety experts reviewed the human studies", "75 mg or more", "They concluded that caffeine increases alertness and attention."]], "refs": ["Haskell CF, Kennedy DO, Milne AL, Wesnes KA, Scholey AB. The effects of L-theanine, caffeine and their combination on cognition and mood. Biol Psychol 2008;77(2):113-122.", "EFSA NDA Panel. Scientific Opinion on the substantiation of health claims related to caffeine and increased alertness and attention. EFSA Journal 2011;9(4):2054."]}, "taurine": {"name": "Taurine", "sci": "2-aminoethanesulfonic acid", "dose": "1000 mg", "grade": "Limited", "spec": [["Class", "Amino acid"], ["Form", "Synthetic taurine, at least 98.5% pure"], ["Acts on", "Energy · Clarity"]], "summary": "An amino acid naturally present in the brain. Here it is paired with caffeine, as in the study below, where the combination kept attention and reaction time steady through a demanding session.", "evid": [["Seidl et al., 2000 [1]", "10 people, compared with a placebo", "1000 mg, with 80 mg caffeine and 600 mg glucuronolactone", "Attention and reaction time held steady with the combination and slipped with the placebo. People also reported better wellbeing."]], "refs": ["Seidl R, Peyrl A, Nicham R, Hauser E. A taurine and caffeine-containing drink stimulates cognitive performance and well-being. Amino Acids 2000;19(3-4):635-642."]}, "theanine": {"name": "L-theanine", "sci": "γ-glutamylethylamide, from Camellia sinensis (green tea) leaf", "dose": "250 mg", "grade": "Moderate", "spec": [["Class", "Amino acid from tea"], ["Form", "Green tea extract, 60% L-theanine"], ["Acts on", "Focus · Clarity"]], "summary": "An amino acid from green tea and a natural partner for caffeine. In the study below, the two together improved attention, and people felt less mentally tired.", "evid": [["Haskell et al., 2008 [1]", "Same people tested with and without it, without knowing which was which", "250 mg, with 150 mg caffeine", "With both together, people were more accurate on an attention test, reacted faster and felt less mental fatigue."]], "refs": ["Haskell CF, Kennedy DO, Milne AL, Wesnes KA, Scholey AB. The effects of L-theanine, caffeine and their combination on cognition and mood. Biol Psychol 2008;77(2):113-122."]}, "tyrosine": {"name": "L-tyrosine", "sci": "(2S)-2-amino-3-(4-hydroxyphenyl)propanoic acid", "dose": "440 mg", "grade": "Limited", "spec": [["Class", "Amino acid"], ["Form", "Free-form L-tyrosine"], ["Acts on", "Focus · Clarity"]], "summary": "The amino acid your body uses to make dopamine and noradrenaline, two of the brain's messengers. Researchers study it for demanding mental work, at higher doses than the one in this can.", "evid": [["Colzato et al., 2013 [1]", "22 young women, each tested with and without it", "2 g in one go, about 4.5 times this can", "At that dose, working memory was better on the hard version of the task: 91.4% correct against 86.5% with a placebo. The easy version showed no difference."]], "refs": ["Colzato LS, Jongkees BJ, Sellaro R, Hommel B. Working memory reloaded: tyrosine repletes updating in the N-back task. Front Behav Neurosci 2013;7:200."]}, "vitamins": {"name": "Vitamin Blend (B+C+D)", "sci": "Eight B vitamins, L-ascorbic acid, cholecalciferol", "dose": "614 mg", "grade": "Moderate", "spec": [["Class", "Vitamins"], ["Form", "B1 15 mg · B2 15 mg · B3 50 mg · B5 23 mg · B6 10 mg · B7 150 µg · B9 400 µg · B12 10 µg · C 500 mg · D3 5 µg"], ["Acts on", "Energy · Focus · Clarity"]], "summary": "Vitamins B2, B3, B6, B12 and C contribute to normal energy metabolism and to reducing tiredness and fatigue. Vitamin B5 contributes to normal mental performance.", "evid": [["Kennedy et al., 2010 [1]", "215 men aged 30 to 55, compared with a placebo", "The same B vitamin and vitamin C amounts as this can, plus minerals, every day for 33 days", "Less perceived stress, more vigour, better mental arithmetic and less mental tiredness during demanding tasks."]], "refs": ["Kennedy DO, Veasey R, Watson A, Dodd F, Jones E, Maggini S, Haskell CF. Effects of high-dose B vitamin complex with vitamin C and minerals on subjective mood and performance in healthy males. Psychopharmacology 2010;211(1):55-68."]}, "ginseng": {"name": "Panax ginseng", "sci": "Panax ginseng C.A. Meyer, root", "dose": "200 mg", "grade": "Moderate", "spec": [["Class", "Root extract"], ["Form", "Extract with 4% ginsenosides, the natural compounds of the root"], ["Acts on", "Energy · Clarity"]], "summary": "A root extract tested at the same dose as this can. In healthy young adults, a single 200 mg dose improved mental arithmetic and lowered mental fatigue during sustained effort.", "evid": [["Reay et al., 2005 [1]", "30 people, each tested with and without it", "200 mg and 400 mg, single dose", "With 200 mg, people did better at repeated mental arithmetic and felt less mental fatigue."]], "refs": ["Reay JL, Kennedy DO, Scholey AB. Single doses of Panax ginseng (G115) reduce blood glucose levels and improve cognitive performance during sustained mental activity. J Psychopharmacol 2005;19(4):357-365."]}, "magnesium": {"name": "Magnesium", "sci": "Magnesium citrate", "dose": "250 mg", "grade": "Moderate", "spec": [["Class", "Essential mineral"], ["Form", "Magnesium citrate, supplying 250 mg of magnesium (67% of the EU reference intake)"], ["Acts on", "Energy · Focus · Clarity"]], "summary": "Magnesium contributes to reducing tiredness and fatigue, to normal psychological function and to the normal functioning of the nervous system.", "evid": [["Pouteau et al., 2018 [1]", "264 stressed adults with low magnesium, taking magnesium with or without vitamin B6, no placebo group", "300 mg every day for 8 weeks", "With magnesium alone, stress scores were 42% lower after 8 weeks than at the start."]], "refs": ["Pouteau E, Kabir-Ahmadi M, Noah L, Mazur A, Dye L, Hellhammer J, Pickering G, Dubray C. Superiority of magnesium and vitamin B6 over magnesium alone on severe stress in healthy adults with low magnesemia: a randomized, single-blind clinical trial. PLoS One 2018;13(12):e0208454."]}, "lionsmane": {"name": "Lion's Mane", "sci": "Hericium erinaceus, fruiting body", "dose": "150 mg", "grade": "Preliminary", "spec": [["Class", "Mushroom extract"], ["Form", "20:1 extract, from about 3 g of dried mushroom per can"], ["Acts on", "Focus · Clarity"]], "summary": "A mushroom now studied for memory and thinking. Research in people is still young, and the controlled trial below reported better scores with daily intake.", "evid": [["Mori et al., 2009 [1]", "30 adults aged 50 to 80 with mild memory and thinking problems, compared with a placebo", "3 g of mushroom powder every day for 16 weeks", "Higher scores on a memory and thinking test than with the placebo at weeks 8, 12 and 16."]], "refs": ["Mori K, Inatomi S, Ouchi K, Azumi Y, Tuchida T. Improving effects of the mushroom Yamabushitake (Hericium erinaceus) on mild cognitive impairment: a double-blind placebo-controlled clinical trial. Phytother Res 2009;23(3):367-372."]}}};
   var dlg = document.getElementById("sheet");
   if(!dlg || !data) return;
   var last = null;
@@ -1288,18 +1281,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
     s = sec("Profile"); var dl = el("dl", "sh-spec");
     d.spec.forEach(function(r){ dl.appendChild(el("dt", "", r[0])); dl.appendChild(el("dd", "", r[1])); });
     s.appendChild(dl); b.appendChild(s);
-    s = sec("Mechanism of action"); var ul = el("ul");
-    d.mech.forEach(function(t){ ul.appendChild(el("li", "", t)); }); s.appendChild(ul); b.appendChild(s);
-    s = sec("Key study"); var t = el("table", "sh-tbl"), th = el("thead"), tr = el("tr");
-    ["Source", "Design", "Dose", "Finding"].forEach(function(h){ tr.appendChild(el("th", "", h)); }); th.appendChild(tr); t.appendChild(th);
+    s = sec(d.evid.length > 1 ? "Key studies" : "Key study"); var t = el("table", "sh-tbl"), th = el("thead"), tr = el("tr");
+    ["Study", "Who and how", "Dose used", "What they found"].forEach(function(h){ tr.appendChild(el("th", "", h)); }); th.appendChild(tr); t.appendChild(th);
     var tb = el("tbody");
-    d.evid.forEach(function(r){ var x = el("tr"); r.forEach(function(c, i){ var td = el("td", "", c); if(i) td.setAttribute("data-l", ["", "Design", "Dose", "Finding"][i]); x.appendChild(td); }); tb.appendChild(x); });
+    d.evid.forEach(function(r){ var x = el("tr"); r.forEach(function(c, i){ var td = el("td", "", c); if(i) td.setAttribute("data-l", ["", "Who and how", "Dose used", "What they found"][i]); x.appendChild(td); }); tb.appendChild(x); });
     t.appendChild(tb); s.appendChild(t); b.appendChild(s);
-    s = sec("Why this dose"); s.appendChild(el("p", "", d.why)); b.appendChild(s);
-    s = sec("Safety and limits"); s.appendChild(el("p", "", d.safety)); b.appendChild(s);
     s = sec("References"); var ol = el("ol", "sh-refs");
     d.refs.forEach(function(r){ ol.appendChild(el("li", "", r)); }); s.appendChild(ol); b.appendChild(s);
-    b.appendChild(el("p", "sh-note", "Evidence grades are ours: Strong (regulatory consensus), Moderate (several controlled trials), Limited or Preliminary (few or small trials), Indirect (mechanism or related condition). Each sheet shows one representative study. This sheet summarises published research for information. Concentr8 is a food, not a medicine, and is not intended to diagnose, treat or prevent any condition."));
+    b.appendChild(el("p", "sh-note", "Evidence grades are ours: Strong (regulatory consensus), Moderate (several controlled trials), Limited or Preliminary (few or small trials), Indirect (mechanism or related condition). This sheet summarises published research for information. Concentr8 is a food, not a medicine, and is not intended to diagnose, treat or prevent any condition."));
     last = row || null;
     b.scrollTop = 0;
     if(typeof dlg.showModal === "function"){ if(!dlg.open) dlg.showModal(); } else { dlg.setAttribute("open", ""); }
