@@ -410,11 +410,12 @@ ol,ul{margin:0; padding:0; list-style:none}
 /* ---------- vision ---------- */
 .vision-band{padding-top:0}
 .stack{display:grid; gap:clamp(12px,1.6vw,20px)}
-.vision-head{padding-block:var(--block) var(--head)}
+.vision-head{max-width:none; padding-block:var(--block) var(--head)}
 .vision{
-  margin-top:6px; max-width:36em; color:var(--fg2); text-wrap:pretty;
-  font-size:clamp(1.0625rem,1.6vw,1.3125rem); line-height:1.45; letter-spacing:-.014em;
+  margin-top:6px; color:var(--fg2);
+  font-size:clamp(1.0625rem,2vw,1.625rem); line-height:1.45; letter-spacing:-.014em;
 }
+@media (max-width:700px){.vision{text-wrap:pretty}}
 .vision strong{font-weight:600; color:var(--fg)}
 .duo{display:grid; gap:clamp(12px,1.6vw,20px); grid-template-columns:1fr 1fr}
 
