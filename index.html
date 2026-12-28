@@ -216,7 +216,7 @@ ol,ul{margin:0; padding:0; list-style:none}
     linear-gradient(90deg,#000 0,rgba(0,0,0,0) 6%,rgba(0,0,0,0) 94%,#000 100%),
     linear-gradient(#000 0,rgba(0,0,0,0) 4%);
 }
-.pick-name{font-size:.875rem; line-height:1.3; letter-spacing:-.01em; font-weight:600; text-wrap:balance}
+.pick-name{color:var(--c); font-size:.875rem; line-height:1.3; letter-spacing:-.01em; font-weight:600; text-wrap:balance}
 
 /* ---------- highlights ---------- */
 .bento{
@@ -327,7 +327,7 @@ ol,ul{margin:0; padding:0; list-style:none}
 .opt:hover .opt-body{border-color:#86868b}
 .opt input:checked + .opt-body{border-color:var(--link); box-shadow:inset 0 0 0 1px var(--link)}
 .opt input:focus-visible + .opt-body{outline:2px solid var(--link); outline-offset:3px}
-.opt-name{font-weight:600; font-size:.875rem; line-height:1.25}
+.opt-name{color:var(--c,inherit); font-weight:600; font-size:.875rem; line-height:1.25}
 .facts{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
 .facts span{
   font-size:.75rem; font-weight:600; letter-spacing:-.005em; line-height:1;
@@ -900,19 +900,19 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
               <label class="opt">
                 <input type="radio" name="flavour" id="fPeach" value="peach" checked>
                 <span class="opt-body">
-                  <span class="opt-name">Peach<br>Hibiscus</span>
+                  <span class="opt-name" style="--c:var(--peach)">Peach<br>Hibiscus</span>
                 </span>
               </label>
               <label class="opt">
                 <input type="radio" name="flavour" id="fApple" value="apple">
                 <span class="opt-body">
-                  <span class="opt-name">Apple<br>Elderflower</span>
+                  <span class="opt-name" style="--c:var(--apple)">Apple<br>Elderflower</span>
                 </span>
               </label>
               <label class="opt">
                 <input type="radio" name="flavour" id="fPassion" value="passion">
                 <span class="opt-body">
-                  <span class="opt-name">Passion-fruit<br>Ylang-Ylang</span>
+                  <span class="opt-name" style="--c:var(--passion)">Passion-fruit<br>Ylang-Ylang</span>
                 </span>
               </label>
             </div>
