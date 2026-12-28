@@ -45,6 +45,9 @@
   --peach:#ff4a3d;
   --apple:#a8f000;
   --passion:#c03dff;
+  --peach-text:#f2695f;
+  --apple-text:#a9d93f;
+  --passion-text:#bd6ee6;
 
   --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
   --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
@@ -191,9 +194,9 @@ ol,ul{margin:0; padding:0; list-style:none}
   text-decoration:none; color:var(--fg); border:1px solid #424245; border-radius:var(--r);
   transition:border-color .25s ease, box-shadow .25s ease;
 }
-.pick-peach{--c:var(--peach)}
-.pick-apple{--c:var(--apple)}
-.pick-passion{--c:var(--passion)}
+.pick-peach{--c:var(--peach); --ct:var(--peach-text)}
+.pick-apple{--c:var(--apple); --ct:var(--apple-text)}
+.pick-passion{--c:var(--passion); --ct:var(--passion-text)}
 .pick .can{width:100%}
 .pick:active{border-color:var(--c); box-shadow:inset 0 0 0 1px var(--c)}
 .pick-go{
@@ -216,7 +219,7 @@ ol,ul{margin:0; padding:0; list-style:none}
     linear-gradient(90deg,#000 0,rgba(0,0,0,0) 6%,rgba(0,0,0,0) 94%,#000 100%),
     linear-gradient(#000 0,rgba(0,0,0,0) 4%);
 }
-.pick-name{color:var(--c); font-size:.875rem; line-height:1.3; letter-spacing:-.01em; font-weight:600; text-wrap:balance}
+.pick-name{color:var(--ct); font-size:.875rem; line-height:1.3; letter-spacing:-.01em; font-weight:600; text-wrap:balance}
 
 /* ---------- highlights ---------- */
 .bento{
@@ -900,19 +903,19 @@ input:focus,select:focus,textarea:focus{border-color:var(--link); outline:none; 
               <label class="opt">
                 <input type="radio" name="flavour" id="fPeach" value="peach" checked>
                 <span class="opt-body">
-                  <span class="opt-name" style="--c:var(--peach)">Peach<br>Hibiscus</span>
+                  <span class="opt-name" style="--c:var(--peach-text)">Peach<br>Hibiscus</span>
                 </span>
               </label>
               <label class="opt">
                 <input type="radio" name="flavour" id="fApple" value="apple">
                 <span class="opt-body">
-                  <span class="opt-name" style="--c:var(--apple)">Apple<br>Elderflower</span>
+                  <span class="opt-name" style="--c:var(--apple-text)">Apple<br>Elderflower</span>
                 </span>
               </label>
               <label class="opt">
                 <input type="radio" name="flavour" id="fPassion" value="passion">
                 <span class="opt-body">
-                  <span class="opt-name" style="--c:var(--passion)">Passion-fruit<br>Ylang-Ylang</span>
+                  <span class="opt-name" style="--c:var(--passion-text)">Passion-fruit<br>Ylang-Ylang</span>
                 </span>
               </label>
             </div>
